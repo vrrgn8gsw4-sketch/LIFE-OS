@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101216">
+<meta name="application-version" content="2.1.0">
 <title>LIFE OS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -34,7 +35,7 @@ h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 4px}h2{font-size:17px;margin
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">LIFE <span>OS</span></div><div class="date" id="headerDate"></div></div><div class="eyebrow">PERSONAL SYSTEM</div></header>
+<header><div><div class="brand">LIFE <span>OS</span></div><div class="date" id="headerDate"></div></div><div class="eyebrow">PERSONAL SYSTEM · V2.1</div></header>
 <section id="home" class="view active">
  <div class="homehead"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Make today count.</h1><div class="sub">Plan · Do · Track · Grow</div></div>
  <div class="tiles" id="tiles"></div><div class="statgrid" id="homeSummary" style="margin-top:12px"></div>
@@ -115,7 +116,11 @@ function isDone(t,d=today()){return (t.completedDates||[]).includes(d)}
 function setDone(t,done){let a=t.completedDates||(t.completedDates=[]);if(done&&!a.includes(today()))a.push(today());if(!done)t.completedDates=a.filter(x=>x!==today());(t.subtasks||[]).forEach(s=>{s.completedDates=s.completedDates||[];s.done=done;if(done&&!s.completedDates.includes(today()))s.completedDates.push(today());if(!done)s.completedDates=s.completedDates.filter(d=>d!==today())});updateGoalFromTask(t);save()}
 function subIsDone(s,d=today()){return s.completedDates?s.completedDates.includes(d):!!s.done}
 function updateGoalFromTask(t){if(!t.goalId)return;let g=db.goals.find(x=>x.id===t.goalId);if(!g)return;let count=(t.completedDates||[]).length;if(g.measure==='days'||g.measure==='workouts'||g.measure==='sessions'){g.current=count}checkGoalAchievement(g)}
-function checkGoalAchievement(g){if(g.targetValue>0&&Number(g.current)>=Number(g.targetValue)&&!g.achievedDate){g.achievedDate=today();db.achievements.unshift({id:id(),title:'Goal achieved: '+g.name,detail:g.target||'Target completed',date:today(),goalId:g.id,kind:'goal'})}}
+function checkGoalAchievement(g){
+ let reached=Number(g.targetValue)>0&&Number(g.current)>=Number(g.targetValue);
+ if(reached&&!g.achievedDate){g.achievedDate=today();db.achievements.unshift({id:'goal-'+g.id,title:'Goal achieved: '+g.name,detail:g.target||'Target completed',date:today(),goalId:g.id,kind:'goal'})}
+ if(!reached&&g.achievedDate){g.achievedDate=null;db.achievements=db.achievements.filter(a=>a.goalId!==g.id)}
+}
 function toggleSub(tid,sid,checked){let t=db.tasks.find(x=>x.id===tid),s=t?.subtasks.find(x=>x.id===sid);if(!s)return;s.completedDates=s.completedDates||[];s.done=checked;if(checked&&!s.completedDates.includes(today()))s.completedDates.push(today());if(!checked)s.completedDates=s.completedDates.filter(d=>d!==today());let all=t.subtasks.length>0&&t.subtasks.every(x=>subIsDone(x));if(all&&!isDone(t))t.completedDates.push(today());if(!all&&isDone(t))t.completedDates=t.completedDates.filter(x=>x!==today());updateGoalFromTask(t);save()}
 function openNotes(type,tid,sid=null){let t=db.tasks.find(x=>x.id===tid),item=sid?t?.subtasks.find(x=>x.id===sid):t;if(!item)return;openModal(`<div class="sheethead"><h2>Notes</h2><button class="close" onclick="closeModal()">×</button></div><div class="small" style="margin-bottom:12px">${esc(item.text||item.name)}</div><div class="field"><textarea id="noteText" placeholder="Write your notes...">${esc(item.notes||'')}</textarea></div><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveNotes('${tid}','${sid||''}')">Save notes</button></div>`)}
 function saveNotes(tid,sid){let t=db.tasks.find(x=>x.id===tid),item=sid?t?.subtasks.find(x=>x.id===sid):t;if(item)item.notes=document.getElementById('noteText').value;closeModal();save()}
@@ -174,6 +179,6 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'appli
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.goals||!x.logs)throw 0;db={...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],achievements:x.achievements||[],settings:{dailyMinimum:10,...(x.settings||{})}};save();alert('Backup restored.')}catch(_){alert('Invalid backup file.')}};r.readAsText(f)}
 document.getElementById('headerDate').textContent=prettyDate();
 render();renderList();show('home');
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 </script>
 </body></html>

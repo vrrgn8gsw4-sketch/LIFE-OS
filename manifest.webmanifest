@@ -1,7 +1,7 @@
 {
   "name": "LIFE OS",
   "short_name": "LIFE OS",
-  "start_url": "./",
+  "start_url": "./?release=2.1.0",
   "display": "standalone",
   "background_color": "#0d0f12",
   "theme_color": "#101216",
