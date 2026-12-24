@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#08090a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="LIFE OS">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="application-version" content="3.3.8">
+<meta name="application-version" content="3.3.9">
 <title>LIFE OS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -679,6 +679,170 @@ header .date{font-size:12px!important;color:#aeb5bf!important;margin-top:7px!imp
 .bottom::before{background:linear-gradient(112deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 35%,transparent 60%,rgba(255,255,255,.018))!important}
 #home .today-progress{background:linear-gradient(145deg,rgba(25,27,31,.97),rgba(8,10,13,.985) 68%,rgba(13,15,19,.98))!important;border-color:rgba(180,190,205,.17)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.105),inset 0 -1px 0 rgba(0,0,0,.75),0 10px 24px rgba(0,0,0,.38)!important}
 #home .today-progress::before{background:radial-gradient(ellipse 80% 42% at 14% 0%,rgba(255,255,255,.075),transparent 72%),linear-gradient(130deg,rgba(255,255,255,.025),transparent 48%,rgba(255,255,255,.012))!important}
+
+/* V3.3.9 — Global Black Glass system + iOS form zoom fix.
+   Scoped to dark mode so the optional Light appearance remains intact. */
+body:not(.light){
+  --bg:#08090a;
+  --panel:#111214;
+  --panel2:#17181a;
+  --line:#292a2d;
+  --muted:#a0a2a7;
+  --text:#f1f2f3;
+}
+body:not(.light){background:#08090a!important;color:var(--text)!important}
+body:not(.light) .card,
+body:not(.light) .goal,
+body:not(.light) .statbox,
+body:not(.light) .file-card,
+body:not(.light) .data-widget,
+body:not(.light) .settings-row,
+body:not(.light) .theme-choice,
+body:not(.light) .accent-choice,
+body:not(.light) .streak-hero,
+body:not(.light) .list-progress-card,
+body:not(.light) .task-card,
+body:not(.light) .goal-card,
+body:not(.light) .goal-hero,
+body:not(.light) .goal-detail-showcase,
+body:not(.light) .goal-detail-panel,
+body:not(.light) .data-log-card,
+body:not(.light) .backup-status-card,
+body:not(.light) .task-empty,
+body:not(.light) .goal-empty,
+body:not(.light) .linked-task-list,
+body:not(.light) .filter-choice:not(.selected),
+body:not(.light) .domain-choice:not(.selected),
+body:not(.light) .sheet,
+body:not(.light) .secondary,
+body:not(.light) .sheet .card,
+body:not(.light) .goal-overview-grid>div,
+body:not(.light) .goal-hero-stats>div,
+body:not(.light) .goal-showcase-data>div,
+body:not(.light) .task-menu-pop,
+body:not(.light) .task-expand,
+body:not(.light) .goal-detail-tabs,
+body:not(.light) .list-time-tabs,
+body:not(.light) .stats-tabs,
+body:not(.light) .data-tabs,
+body:not(.light) .list-domain-tabs button:not(.selected),
+body:not(.light) .chip:not(.selected),
+body:not(.light) .task-sub-input-row button,
+body:not(.light) .add-subtask-row,
+body:not(.light) .settings-icon,
+body:not(.light) .goal-detail-page-head .back-icon,
+body:not(.light) #statsRange{
+  background:
+    radial-gradient(ellipse 88% 48% at 13% 0%,rgba(255,255,255,.052),transparent 72%),
+    linear-gradient(145deg,#191a1c 0%,#0b0c0d 72%,#111214 100%)!important;
+  border-color:rgba(215,218,222,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.065),
+             inset 0 -1px 0 rgba(0,0,0,.72),
+             0 8px 22px rgba(0,0,0,.22)!important;
+  color:var(--text);
+}
+/* Home is already approved: preserve its component geometry and category accents,
+   while neutralizing the remaining blue cast in the glossy surfaces. */
+body:not(.light) #home .tile,
+body:not(.light) #home .today-progress{
+  background:
+    radial-gradient(ellipse 82% 44% at 13% 0%,rgba(255,255,255,.055),transparent 72%),
+    linear-gradient(145deg,#191a1c 0%,#0b0c0d 72%,#111214 100%)!important;
+  border-color:rgba(215,218,222,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.065),
+             inset 0 -1px 0 rgba(0,0,0,.72),
+             0 8px 22px rgba(0,0,0,.22)!important;
+}
+body:not(.light) .header-icon,
+body:not(.light) .bottom{
+  background:
+    radial-gradient(ellipse 88% 48% at 12% 0%,rgba(255,255,255,.055),transparent 72%),
+    linear-gradient(145deg,#191a1c 0%,#0b0c0d 72%,#111214 100%)!important;
+  border-color:rgba(215,218,222,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),
+             inset 0 -1px 0 rgba(0,0,0,.72),
+             0 8px 22px rgba(0,0,0,.28)!important;
+}
+body:not(.light) .bottom::before{
+  background:linear-gradient(112deg,rgba(255,255,255,.06),transparent 44%,rgba(255,255,255,.014))!important;
+}
+body:not(.light) .bottom .nav-indicator{
+  background:linear-gradient(145deg,rgba(245,205,112,.17),rgba(245,205,112,.045))!important;
+  border-color:rgba(244,207,116,.22)!important;
+}
+/* Neutral-black bases with restrained category tint; keep the color on icons,
+   progress rings, selected states, and status indicators. */
+body:not(.light) .domain-choice:not(.selected),
+body:not(.light) .task-domain-icon,
+body:not(.light) .goal-icon,
+body:not(.light) .data-entry-icon{
+  background-color:#101113!important;
+}
+body:not(.light) .domain-pill,
+body:not(.light) .goal-category-chip{
+  background:linear-gradient(145deg,rgba(28,29,31,.9),rgba(10,11,12,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+body:not(.light) .progress,
+body:not(.light) .pointsbar,
+body:not(.light) .task-mini-progress{
+  background:#242528!important;
+}
+body:not(.light) .goal-linked-check input:not(:checked)+span{
+  background:linear-gradient(145deg,#171819,#090a0b)!important;
+  border-color:rgba(215,218,222,.24)!important;
+}
+body:not(.light) .task-card.task-complete{
+  border-color:color-mix(in srgb,var(--task-tone) 35%,rgba(215,218,222,.13))!important;
+}
+body:not(.light) .mini-ring-track{stroke:#292a2d!important}
+body:not(.light) .task-menu[open] summary,
+body:not(.light) .task-menu-pop button:active{
+  background:#242527!important;
+}
+body:not(.light) .chip.selected,
+body:not(.light) .list-domain-tabs button.selected,
+body:not(.light) .domain-choice.selected{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 0 0 1px rgba(255,255,255,.025)!important;
+}
+body:not(.light) .field input,
+body:not(.light) .field textarea,
+body:not(.light) .field select,
+body:not(.light) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+body:not(.light) textarea,
+body:not(.light) select{
+  background:
+    radial-gradient(ellipse 90% 60% at 15% 0%,rgba(255,255,255,.035),transparent 72%),
+    linear-gradient(145deg,#121315,#090a0b)!important;
+  border-color:rgba(215,218,222,.16)!important;
+  color:var(--text)!important;
+  font-size:16px!important;
+  line-height:1.35;
+  -webkit-text-size-adjust:100%;
+}
+/* iOS Safari zooms focused form controls below 16px. Apply this to dynamically
+   generated task, goal, note, log, file, and settings fields throughout the app. */
+body:not(.light) input:focus,
+body:not(.light) textarea:focus,
+body:not(.light) select:focus{
+  font-size:16px!important;
+  outline:none;
+  border-color:rgba(239,195,92,.45)!important;
+  box-shadow:0 0 0 2px rgba(239,195,92,.075),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+body:not(.light) input::placeholder,
+body:not(.light) textarea::placeholder{color:#85878c!important;opacity:1}
+body:not(.light) select option{background:#111214;color:#f1f2f3}
+/* Avoid zoom in the optional light appearance too, without changing its palette. */
+body.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+body.light textarea,
+body.light select{font-size:16px!important;line-height:1.35;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){
+  body:not(.light) .card,body:not(.light) .goal,body:not(.light) .statbox,
+  body:not(.light) .file-card,body:not(.light) .data-widget,
+  body:not(.light) .settings-row,body:not(.light) .task-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>

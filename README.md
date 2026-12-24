@@ -1,19 +1,24 @@
-# LIFE OS V3.3.1 — Home refinement build
+# LIFE OS V3.3.9 — Global Black Glass + iOS Input Fix
 
-This package contains the complete app-root files for the existing LIFE OS GitHub Pages site. It includes the latest Home refinements: the outlined calendar icon, denser dashboard cards, larger progress rings, and the redesigned central Add control. The rest of the app and its data format are preserved.
+This is a complete root package for the existing LIFE OS GitHub Pages app. It applies the neutral glossy-black visual system across the app while preserving the existing page layouts, category colors, gold accents, navigation behavior, Orbit mark, and task/goal logic.
+
+## Global changes
+- Replaces blue-tinted dark surfaces with neutral glossy black and restrained highlights.
+- Keeps category accents, progress rings, selected states, and gold controls intact.
+- Sets text-entry controls to 16px across dynamically generated forms to prevent automatic focus zoom in iOS Safari.
+- Preserves the existing local data key: `lifeos_v1_data`.
+- Bumps the service-worker cache and PWA release version to 3.3.9.
 
 ## Files
 - `index.html` — application
-- `manifest.webmanifest` — install metadata
-- `sw.js` — offline app-shell cache (cache version bumped for this release)
+- `manifest.webmanifest` — PWA manifest
+- `sw.js` — offline app-shell cache
 - `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — app icons
 
-## Before publishing
-1. Keep the current app files as a backup.
-2. Replace the matching files in the root of the existing `LIFE-OS` GitHub repository with these files. Upload the files, not the ZIP.
+## Publish
+1. Keep a backup of the current repository files.
+2. Replace the matching files in the repository root with these files.
 3. Keep GitHub Pages on the same branch and root directory.
-4. Open the existing Pages URL in Safari while online and refresh. If installed on the Home Screen, close the app fully and reopen it while online.
+4. Open the existing site in Safari while online, refresh, then close and reopen the installed app if needed.
 
-The app continues to use the existing `lifeos_v1_data` localStorage key. Keep the same site origin and repository path to retain locally stored data. Do not clear Safari website data. Export a backup before publishing if possible.
-
-**Version:** 3.3.1 — Home refinement / review build.
+Do not clear Safari website data. The app continues to use the existing `lifeos_v1_data` localStorage key and the same site origin.
