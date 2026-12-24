@@ -22,3 +22,9 @@ This is a complete root package for the existing LIFE OS GitHub Pages app. It ap
 4. Open the existing site in Safari while online, refresh, then close and reopen the installed app if needed.
 
 Do not clear Safari website data. The app continues to use the existing `lifeos_v1_data` localStorage key and the same site origin.
+
+
+## V3.4.1 task disclosure polish
+- Replaces the plain text expand/collapse glyph with a restrained circular glossy-black chevron control.
+- Adds a smooth 180-degree state transition, tactile press feedback, accessible labels, and visible keyboard focus.
+- Keeps task expansion behavior, progress bars, and task data unchanged.
