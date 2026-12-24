@@ -1,53 +1,28 @@
-# LIFE OS V3.2 — Black Liquid
+# LIFE OS V3.3 — Design Preview Build
 
-A personal, iPhone-first Progressive Web App (PWA).
+This is an isolated visual test build for the existing GitHub Pages site. It does **not** replace the live V3.2 app.
 
-## Package files
+## Publish safely in a preview folder
 
-Keep all files together in the same published directory:
+1. Keep the current V3.2 app and repository root unchanged.
+2. In the existing `LIFE-OS` repository, create a folder named `preview`.
+3. Upload the contents of this ZIP (the eight app files) into that `preview` folder, not the repository root.
+4. Open `https://vrng8gsw4-sketch.github.io/LIFE-OS/preview/` in Safari.
+5. Refresh once while online. The preview has its own service-worker scope and its own local data key.
 
-- `index.html` — application
-- `manifest.webmanifest` — install metadata
-- `sw.js` — offline cache and app shell
-- `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — app icons
+## Data safety
 
-## Publish to the existing GitHub Pages site
+On the first open, the preview copies the current `lifeos_v1_data` into a separate key named `lifeos_v3_3_preview_data`. Further test changes are stored only in that preview key. The existing V3.2 app and its data remain unchanged. Do not use this preview for permanent daily records.
 
-1. Back up the current app data: **Settings → Backup & Export → Download Backup**.
-2. Unzip this package.
-3. Replace the matching app files in the root of the existing `LIFE-OS` repository with the files from the ZIP. Keep the files together at the repository root; do not upload the ZIP itself as the website.
-4. Keep GitHub Pages pointed at the same branch and root directory as before, then commit and push the changes.
-5. Open the existing Pages URL in Safari while online so the new assets and service worker can update.
-6. If LIFE OS is already installed, close it fully and reopen it while online once. If the old version remains, open the site in Safari and refresh again.
+When the design is approved, a separate root deployment package will be prepared to use the original `lifeos_v1_data` key. Until then, do not replace the repository root files.
 
-The existing `lifeos_v1_data` browser storage key is preserved, so data under the same website origin remains available. Keep the same domain and repository path. Export a backup before changing either.
+## What is included
 
-## Install on iPhone
+- Refined Home dashboard and compact four-widget layout.
+- Updated Tasks list, category markers, task favorites, task filters, and Add Task sheet.
+- Goals list and single-scroll Goal Details with target date, progress history, linked tasks/logs, and notes.
+- Stats Overview / Goals / History tabs.
+- Data, Settings, Appearance, and Backup visual refinements.
+- Existing task, goal, points, streak, logs, files, and backup workflows retained.
 
-1. Open the published URL in Safari.
-2. Tap **Share** → **Add to Home Screen**.
-3. Launch LIFE OS from its Home Screen icon.
-
-## Data and privacy
-
-Tasks, goals, logs, files, points, and appearance settings are stored locally in the browser on this device. This build has no account, cloud database, or automatic cross-device sync. Export JSON backups regularly, especially before clearing website data or changing devices. Restore using **Settings → Backup & Export → Choose backup file**.
-
-## Included behavior
-
-- Home dashboard with Today Progress and four domain widgets.
-- Daily tasks, weekday schedules, deadlines, subtasks, task/subtask notes, and touch reordering.
-- Goal tracking, linked tasks/logs, progress history, and permanent Goals Achieved history.
-- Points and a configurable daily streak target.
-- Files and Logs grouped by the same four Home domains.
-- Dark/light appearance and five accent colors.
-- Service-worker caching for offline app-shell loading after the site has first been opened online.
-
-The calendar button is currently a placeholder for a later calendar view.
-
-## Validation notes
-
-The app and service-worker JavaScript passed syntax checks. Browser interaction tests passed for task and subtask completion, points, goals, linked tasks/logs, files, category filters, goal history, editing, backup export/restore, and legacy data migration. Touch reorder logic passed a mobile-sized browser test. Layout checks at common phone and tablet widths found no horizontal overflow.
-
-A physical iPhone/Safari session was not available here, so the final add-to-Home-Screen, on-device rendering, and offline behavior still need confirmation on the target iPhone. Small pixel differences can vary with iOS version, browser chrome, font rendering, and viewport size.
-
-**Version:** 3.2.0
+**Version:** 3.3.0 design preview
