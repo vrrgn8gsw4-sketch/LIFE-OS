@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101216">
-<meta name="application-version" content="2.2.0">
+<meta name="application-version" content="3.0.0-dev.2">
 <title>LIFE OS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,14 +31,68 @@ h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 4px}h2{font-size:17px;margin
 .streak-hero{background:linear-gradient(140deg,#202a27,#171d25);border:1px solid #35463e;border-radius:18px;padding:17px;margin:12px 0}
 .pointsbar{height:8px;background:#303640;border-radius:9px;overflow:hidden;margin-top:8px}.pointsbar i{display:block;height:100%;background:var(--green)}
 .achievement{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}
+
+/* LIFE OS V3 Home */
+:root{--accent:#efc35c;--health:#f05252;--goals:#39c979;--mindset:#e6a45c;--todo:#66a9f2}
+.app{max-width:560px;padding-left:18px;padding-right:18px}
+header{padding:8px 2px 18px}
+.header-actions{display:flex;gap:9px}
+.header-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#20242a,#15181d);display:grid;place-items:center;color:#d8dce2;font-size:18px}
+.header-icon:active{transform:scale(.96)}
+.homehead{margin:5px 0 17px}
+.homehead h1{font-size:27px;margin:4px 0 2px}
+.home-greeting{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.streak-pill{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #4a3b22;border-radius:999px;background:#211b12;color:#efc35c;font-size:12px;font-weight:700;white-space:nowrap}
+.today-progress{margin:0 0 13px!important;padding:16px!important;border-radius:20px!important;background:linear-gradient(135deg,#1b1c1f,#121416)!important;border-color:#37332a!important}
+.today-progress-inner{display:grid;grid-template-columns:1fr 86px;gap:12px;align-items:center}
+.today-kicker{font-size:10px;letter-spacing:1.6px;color:#b9a779;font-weight:800}
+.today-title{font-size:19px;font-weight:800;margin:4px 0}
+.today-count{font-size:12px;color:var(--muted)}
+.abstract-mark{width:76px;height:76px;border-radius:23px;border:1px solid #54472e;background:radial-gradient(circle at 50% 35%,#4a3b20 0,#242016 52%,#171719 100%);display:grid;place-items:center;color:var(--accent);font-size:30px;position:relative}
+.abstract-mark:after{content:"";position:absolute;inset:9px;border:1px solid #b18a3d55;border-radius:17px;transform:rotate(45deg)}
+.today-progress .progress{height:7px;background:#33302a;margin-top:13px}
+.today-progress .progress i{background:linear-gradient(90deg,#a9853c,var(--accent));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{min-height:188px!important;padding:15px 10px 13px!important;align-items:center;justify-content:flex-start!important;text-align:center;gap:8px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;background:linear-gradient(150deg,#1a1e23,#121519)!important;border-radius:20px!important}
+.tile:active{transform:scale(.975)}
+.tile.big{min-height:188px}
+.ring-wrap{width:94px;height:94px;position:relative;display:grid;place-items:center;margin:1px auto 0}
+.ring-svg{width:94px;height:94px;transform:rotate(-90deg);overflow:visible}
+.ring-track{fill:none;stroke:#343a42;stroke-width:5}
+.ring-progress{fill:none;stroke:var(--tone);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .95s cubic-bezier(.2,.75,.2,1),filter .4s}
+.ring-inner{position:absolute;width:68px;height:68px;border:2px solid var(--tone);border-radius:50%;display:grid;place-items:center;color:var(--tone);background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--tone) 16%,#202329),#15191e 72%);box-shadow:0 0 13px color-mix(in srgb,var(--tone) 15%,transparent);font-size:25px}
+.tile .pct{font-size:20px;line-height:1.1;color:var(--tone);font-weight:800}
+.tile h3{font-size:13px;margin:0;color:var(--text);line-height:1.25}
+.tile-meta{display:flex;flex-direction:column;gap:2px;color:#858e9a;font-size:10px;line-height:1.35}
+.tile-meta span{white-space:nowrap}
+.tile-meta strong{color:#b9c0ca;font-weight:650}
+.tile.celebrate .ring-inner{animation:goalPulse .85s ease-out}
+.tile.celebrate .ring-progress{filter:drop-shadow(0 0 5px var(--tone))}
+@keyframes goalPulse{0%{transform:scale(1)}35%{transform:scale(1.12);box-shadow:0 0 24px var(--tone)}100%{transform:scale(1)}}
+.view{animation:viewIn .25s ease-out}
+@keyframes viewIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.tile{min-height:174px!important}.ring-wrap,.ring-svg{width:86px;height:86px}.ring-inner{width:62px;height:62px}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">LIFE <span>OS</span></div><div class="date" id="headerDate"></div></div><div class="eyebrow">PERSONAL SYSTEM · V2.2</div></header>
+<header>
+ <div><div class="brand">LIFE <span>OS</span></div><div class="date" id="headerDate"></div></div>
+ <div class="header-actions">
+  <button class="header-icon" type="button" aria-label="Calendar" onclick="showNotice('Calendar is coming later.')">▦</button>
+  <button class="header-icon" type="button" aria-label="Settings" onclick="showNotice('Settings will be added in a later V3 step.')">⚙</button>
+ </div>
+</header>
 <section id="home" class="view active">
- <div class="homehead"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Make today count.</h1><div class="sub">Plan · Do · Track · Grow</div></div>
- <div class="tiles" id="tiles"></div><div class="card today-progress" id="todayProgress" onclick="show('list')" style="cursor:pointer;margin-top:12px"></div><div class="statgrid" id="homeSummary" style="margin-top:12px"></div>
+ <div class="homehead">
+  <div class="home-greeting">
+   <div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1 id="greetingTitle">Good morning.</h1><div class="sub">Make today count.</div></div>
+   <div class="streak-pill" id="homeStreak">🔥 0 day streak</div>
+  </div>
+ </div>
+ <div class="card today-progress" id="todayProgress" onclick="show('list')" style="cursor:pointer"></div>
+ <div class="tiles" id="tiles"></div>
 </section>
 <section id="list" class="view">
  <div class="topline"><div><div class="eyebrow">DAILY EXECUTION</div><h1>To-do for Today</h1><div class="date" id="listDate"></div></div><button class="secondary" onclick="openTask()">＋ Task</button></div>
@@ -75,10 +129,10 @@ h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 4px}h2{font-size:17px;margin
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 const domains=[
- {id:'health',name:'Health',icon:'♥',tone:'#c77d7d',desc:'Fitness & wellbeing'},
- {id:'goals',name:'Goals',icon:'◎',tone:'#8fb7a2',desc:'Long-term outcomes'},
- {id:'mindset',name:'Mindset & Habits',icon:'✳',tone:'#819dbb',desc:'Habits & mindset'},
- {id:'todo',name:'To-do',icon:'✓',tone:'#a997c9',desc:'Quick tasks'}
+ {id:'health',name:'Health & Fitness',icon:'♥',tone:'#f05252',desc:'Fitness & wellbeing'},
+ {id:'goals',name:'Goals',icon:'◎',tone:'#39c979',desc:'Long-term outcomes'},
+ {id:'mindset',name:'Mindset & Habits',icon:'✳',tone:'#e6a45c',desc:'Habits & mindset'},
+ {id:'todo',name:'To-do',icon:'☷',tone:'#66a9f2',desc:'Daily tasks'}
 ];
 const key='lifeos_v1_data';
 let db=load(),currentDomain='health';
@@ -139,7 +193,17 @@ function saveLog(){let title=document.getElementById('lTitle').value.trim();if(!
 function renderLogs(){document.getElementById('logs').innerHTML=db.logs.length?db.logs.map(l=>`<div class="task"><div class="row"><b>${esc(l.title)}</b><span class="tag">${esc(l.type)}</span></div><div class="small">${esc(l.date)} · ${l.value?l.value+' ':''}${esc(l.details||'')}</div><div class="row" style="margin-top:7px"><span class="small">${esc(l.notes||'')}</span><button class="ghost" onclick="deleteLog('${l.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No logs yet.</div>'}
 function deleteLog(id){if(confirm('Delete this log?')){db.logs=db.logs.filter(x=>x.id!==id);save()}}
 
-function pointsForDay(d){let total=0;db.tasks.filter(t=>t.active!==false).forEach(t=>{let subs=t.subtasks||[];if(subs.length){subs.forEach(s=>{if(subIsDone(s,d))total+=1})}else if((t.completedDates||[]).includes(d))total+=2});return total}
+function pointsForDay(d){
+ let total=0;
+ db.tasks.filter(t=>t.active!==false).forEach(t=>{
+  let subs=t.subtasks||[],parentDone=(t.completedDates||[]).includes(d);
+  if(subs.length){
+   subs.forEach(s=>{if(subIsDone(s,d))total+=1});
+   if(parentDone)total+=2;
+  }else if(parentDone)total+=2;
+ });
+ return total;
+}
 function dateOffset(d,n){let x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return dateKey(x)}
 function streakData(){let min=Math.max(1,Number(db.settings?.dailyMinimum)||10),todayPoints=pointsForDay(today()),cur=0,best=0,run=0;for(let i=365;i>=0;i--){let d=dateOffset(today(),-i);if(pointsForDay(d)>=min){run++;best=Math.max(best,run)}else run=0}let d=today();if(pointsForDay(d)<min)d=dateOffset(d,-1);while(pointsForDay(d)>=min){cur++;d=dateOffset(d,-1)}return{min,todayPoints,cur,best}}
 function allPoints(){let n=0;for(let i=0;i<366;i++)n+=pointsForDay(dateOffset(today(),-i));return n}
@@ -159,13 +223,35 @@ function saveAchievement(){let title=document.getElementById('aTitle').value.tri
 function deleteAchievement(aid){if(confirm('Delete this achievement?')){db.achievements=db.achievements.filter(a=>a.id!==aid);save()}}
 
 
+function showNotice(message){openModal(`<div class="sheethead"><h2>Coming later</h2><button class="close" onclick="closeModal()">×</button></div><p class="small">${esc(message)}</p><div class="actions"><button class="primary" onclick="closeModal()">OK</button></div>`)}
+function greetingText(){let h=new Date().getHours();return h<12?'Good morning.':h<18?'Good afternoon.':'Good evening.'}
+function ringMarkup(pct,d){
+ let r=42,c=2*Math.PI*r,off=c-(Math.max(0,Math.min(100,pct))/100)*c;
+ return `<div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="${r}"></circle><circle class="ring-progress" cx="50" cy="50" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${off}"></circle></svg><div class="ring-inner" aria-hidden="true">${d.icon}</div></div>`;
+}
 function renderHome(){
  let tiles=document.getElementById('tiles');
- if(tiles)tiles.innerHTML=domains.map((d,i)=>{let gs=db.goals.filter(g=>g.domain===d.id),tasks=db.tasks.filter(t=>t.domain===d.id),target=gs.reduce((n,g)=>n+(g.targetValue||0),0),current=gs.reduce((n,g)=>n+(g.current||0),0),pct=target?Math.min(100,Math.round(current/target*100)):0;return `<div class="tile ${i<3?'big':''}" style="--tone:${d.tone}" onclick="openDomain('${d.id}')"><div class="tiletop"><span class="tileicon" style="color:${d.tone}">${d.icon}</span><span class="pct">${pct}%</span></div><div><h3>${d.name}</h3><small>${gs.length} goals · ${tasks.length} tasks</small><div class="progress"><i style="width:${pct}%;--tone:${d.tone}"></i></div></div></div>`}).join('');
- let list=db.tasks.filter(t=>t.active!==false&&occurs(t)),todayDone=list.filter(t=>isDone(t)).length,total=list.length,pct=total?Math.round(todayDone/total*100):0,tp=document.getElementById('todayProgress');
- if(tp)tp.innerHTML=`<div class="row"><div><div class="eyebrow">DAILY OVERVIEW</div><h2 style="margin:3px 0">Today Progress</h2><div class="small">Your progress from To-do for Today</div></div><div style="font-size:27px;font-weight:800">${pct}%</div></div><div class="progress" style="margin-top:13px"><i style="width:${pct}%"></i></div><div class="row" style="margin-top:8px"><span class="small">${todayDone} of ${total} tasks completed</span><span class="small">Open List →</span></div>`;
- let activeGoals=db.goals.filter(g=>!g.achievedDate).length,weekStart=dateOffset(today(),-6),weekDone=db.tasks.reduce((n,t)=>n+(t.completedDates||[]).filter(d=>d>=weekStart&&d<=today()).length,0),weekLogs=db.logs.filter(l=>l.date>=weekStart&&l.date<=today()).length,summary=document.getElementById('homeSummary');
- if(summary)summary.innerHTML=`<div class="statbox"><span class="small">Active goals</span><strong>${activeGoals}</strong></div><div class="statbox"><span class="small">Completions this week</span><strong>${weekDone}</strong></div><div class="statbox"><span class="small">Logs this week</span><strong>${weekLogs}</strong></div>`;
+ let streak=streakData();
+ let greeting=document.getElementById('greetingTitle');
+ if(greeting)greeting.textContent=greetingText();
+ let streakEl=document.getElementById('homeStreak');
+ if(streakEl)streakEl.innerHTML=`🔥 ${streak.cur} day${streak.cur===1?'':'s'} streak`;
+ let todayTasks=db.tasks.filter(t=>t.active!==false&&occurs(t));
+ let completed=todayTasks.filter(t=>isDone(t)).length,total=todayTasks.length,pct=total?Math.round(completed/total*100):0;
+ let tp=document.getElementById('todayProgress');
+ if(tp)tp.innerHTML=`<div class="today-progress-inner"><div><div class="today-kicker">DAILY OVERVIEW</div><div class="today-title">Today Progress</div><div class="today-count">${completed} of ${total} tasks completed</div><div class="today-count" style="margin-top:3px">Your daily execution</div></div><div class="abstract-mark" aria-hidden="true">◈</div></div><div class="row" style="margin-top:12px"><span class="today-kicker">COMPLETION</span><strong style="color:var(--accent);font-size:18px">${pct}%</strong></div><div class="progress"><i style="width:${pct}%"></i></div>`;
+ if(tiles)tiles.innerHTML=domains.map(d=>{
+  let gs=db.goals.filter(g=>g.domain===d.id);
+  let tasks=todayTasks.filter(t=>t.domain===d.id);
+  let done=tasks.filter(t=>isDone(t)).length;
+  let percent=tasks.length?Math.round(done/tasks.length*100):0;
+  return `<div class="tile" style="--tone:${d.tone}" onclick="openDomain('${d.id}')" role="button" tabindex="0">
+   ${ringMarkup(percent,d)}
+   <div class="pct">${percent}%</div>
+   <h3>${esc(d.name)}</h3>
+   <div class="tile-meta"><span><strong>${tasks.length}</strong> Tasks</span><span><strong>${gs.length}</strong> Goals</span></div>
+  </div>`;
+ }).join('');
 }
 function render(){renderHome();if(document.getElementById('list').classList.contains('active'))renderList();if(document.getElementById('domain').classList.contains('active'))renderDomain();if(document.getElementById('stats').classList.contains('active'))renderStats();if(document.getElementById('data').classList.contains('active'))renderData()}
 
