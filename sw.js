@@ -1,28 +1,4 @@
-const CACHE='life-os-v3';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
-  self.skipWaiting();
-});
-self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))));
-  self.clients.claim();
-});
-self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET' || new URL(event.request.url).origin!==self.location.origin) return;
-  event.respondWith((async()=>{
-    try{
-      const response=await fetch(event.request);
-      if(response && response.ok){
-        const cache=await caches.open(CACHE);
-        cache.put(event.request,response.clone());
-      }
-      return response;
-    }catch(error){
-      const cached=await caches.match(event.request);
-      if(cached) return cached;
-      if(event.request.mode==='navigate') return caches.match('./index.html');
-      throw error;
-    }
-  })());
-});
+const CACHE='life-os-v4';const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{try{let r=await fetch(e.request);if(r&&r.ok){let c=await caches.open(CACHE);c.put(e.request,r.clone())}return r}catch(err){let c=await caches.match(e.request);if(c)return c;if(e.request.mode==='navigate')return caches.match('./index.html');throw err}})())});
