@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="LIFE OS">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="application-version" content="3.3.0">
+<meta name="application-version" content="3.3.1">
 <title>LIFE OS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -306,6 +306,199 @@ body.no-bottom-nav .app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .goal-detail-trophy{font-size:16px;color:#e8bd56;margin-left:auto;filter:drop-shadow(0 0 7px #e8bd5630)}
 .goal-detail-page-head>#goalEditButton{width:30px;height:34px;padding:0;font-size:23px}
 
+
+/* HOME — pass 1 from user's pixel review */
+html,body{min-height:100%;background:#0b0d10!important;overscroll-behavior-y:none}
+body{background:#0b0d10!important}
+.app{min-height:100dvh;padding-bottom:calc(126px + env(safe-area-inset-bottom))}
+.header-icon.calendar-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+/* Give the dashboard cards and their rings the visual weight of the reference. */
+#home .tiles{gap:13px}
+#home .tile{min-height:190px!important;padding:14px 10px 13px!important;gap:8px}
+#home .ring-wrap,#home .ring-svg{width:88px;height:88px}
+#home .ring-inner{width:66px;height:66px;font-size:28px;border-width:2.5px}
+#home .ring-track,#home .ring-progress{stroke-width:5}
+#home .tile .pct{font-size:21px}
+#home .tile h3{font-size:13px;line-height:1.25}
+#home .tile-meta{width:100%;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:4px;font-size:10px;line-height:1.3}
+#home .tile-meta span{white-space:nowrap}
+#home .tile-meta strong{font-weight:750}
+/* Stronger, clearer bottom navigation icons and labels. */
+.bottom{min-height:88px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr 62px 1fr 1fr}
+.bottom button{gap:6px;font-size:12px;min-height:58px;justify-content:center}
+.bottom button b{width:27px;height:27px;display:grid;place-items:center;font-size:0;font-weight:500}
+.bottom button b svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom .fab{width:56px;height:56px;font-size:33px}
+@media(max-width:380px){#home .tile{min-height:178px!important}#home .ring-wrap,#home .ring-svg{width:80px;height:80px}#home .ring-inner{width:60px;height:60px}#home .tile-meta{font-size:9px}.bottom button b{width:25px;height:25px}.bottom button b svg{width:23px;height:23px}}
+
+
+
+/* HOME — user-directed refinement, keep the approved layout unchanged */
+:root{--bg:#090b0e}
+html,body{background:#090b0e!important;min-height:100%;}
+html{background-color:#090b0e!important;}
+body{min-height:100dvh;background:#090b0e!important;background-image:none!important;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#090b0e;pointer-events:none}
+.app{min-height:100dvh;background:transparent;padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+header{padding:8px 2px 20px}
+.header-actions{gap:10px}
+.header-icon{width:50px;height:50px;border-radius:17px;background:linear-gradient(145deg,#20252c 0%,#171b21 58%,#13171c 100%);border:1px solid #303844;box-shadow:inset 0 1px 0 #ffffff0b,0 5px 14px #0003}
+.header-icon.calendar-button svg{width:25px;height:25px;stroke-width:1.75}
+.homehead{margin:7px 0 20px}
+.homehead h1{font-size:29px}
+.streak-pill{padding:8px 12px;background:linear-gradient(145deg,#211d15,#181611);box-shadow:inset 0 1px 0 #ffffff0a}
+.today-progress{padding:17px!important;margin-bottom:15px!important;background:linear-gradient(145deg,#1b2026 0%,#171b20 55%,#13171c 100%)!important;border:1px solid #343b45!important;box-shadow:inset 0 1px 0 #ffffff0b,0 8px 22px #0002!important}
+.abstract-mark{width:82px;height:82px;border-radius:23px;background:linear-gradient(145deg,#28251e,#1b1a17 70%);border-color:#5b4a2d;box-shadow:inset 0 1px 0 #ffffff12,0 5px 16px #0003}
+.abstract-mark:after{inset:8px;border-color:#b18a3d66}
+#home .tiles{gap:14px}
+#home .tile{min-height:205px!important;padding:16px 10px 14px!important;gap:9px;border-radius:20px!important;background:linear-gradient(145deg,#1c2128 0%,#171c22 58%,#14191f 100%)!important;border:1px solid #303944!important;box-shadow:inset 0 1px 0 #ffffff0a,0 7px 18px #0002!important}
+#home .ring-wrap,#home .ring-svg{width:100px;height:100px}
+#home .ring-inner{width:75px;height:75px;font-size:30px;border-width:2.5px;box-shadow:inset 0 1px 0 #ffffff0a,0 0 8px color-mix(in srgb,var(--tone) 10%,transparent);background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--tone) 13%,#20242a),#151a20 76%)}
+#home .ring-track{stroke:#3b424c;stroke-width:5.5}
+#home .ring-progress{stroke-width:5.5;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--tone) 22%,transparent))}
+#home .tile .pct{font-size:22px;margin-top:0}
+#home .tile h3{font-size:14px;line-height:1.25;margin:0}
+#home .tile-meta{width:100%;display:grid;grid-template-columns:1fr 1fr;flex-direction:initial;justify-content:initial;align-items:center;gap:0;font-size:11px;line-height:1.35;margin-top:1px}
+#home .tile-meta span{white-space:nowrap;text-align:center}
+#home .tile-meta span:first-child{border-right:1px solid #ffffff18}
+#home .tile-meta span:last-child{padding-left:4px}
+#home .tile-meta strong{font-weight:750}
+.bottom{min-height:88px;grid-template-columns:1fr 1fr 64px 1fr 1fr;gap:3px;background:#101419!important;border-top:1px solid #303741!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -5px 18px #0003;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bottom button{gap:6px;font-size:12px;letter-spacing:.1px;min-height:62px;color:#929ba8}
+.bottom button b{width:31px;height:31px}
+.bottom button b svg{width:29px;height:29px;stroke-width:2.05}
+.bottom button.active{color:var(--accent)}
+.bottom .fab{width:58px;height:58px;font-size:34px;background:linear-gradient(145deg,#f4d477 0%,#e4b94f 58%,#c99a35 100%);box-shadow:inset 0 1px 0 #ffffff66,0 5px 14px #0005}
+@media(max-width:380px){#home .tile{min-height:192px!important;padding:14px 8px 12px!important}#home .ring-wrap,#home .ring-svg{width:90px;height:90px}#home .ring-inner{width:68px;height:68px;font-size:27px}#home .tile-meta{font-size:10px}.bottom button b{width:29px;height:29px}.bottom button b svg{width:27px;height:27px}}
+@media(max-height:760px){#home .tile{min-height:184px!important}#home .ring-wrap,#home .ring-svg{width:88px;height:88px}#home .ring-inner{width:66px;height:66px}}
+
+
+/* HOME liquid-glass refinement — restrained, integrated with the black canvas */
+html,body{min-height:100%;background:#0b0d10!important}
+html{background-color:#0b0d10!important;overscroll-behavior-y:none}
+body{min-height:100svh;background:
+ radial-gradient(ellipse 95% 34% at 50% -8%,rgba(86,99,116,.10),transparent 72%),
+ #0b0d10!important;overscroll-behavior-y:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.012),transparent 26%,rgba(255,255,255,.006))}
+#home .tile,#home .today-progress,.header-icon,.bottom,.bottom .fab,.streak-pill{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+#home .tile{
+ background:linear-gradient(155deg,rgba(31,37,45,.78),rgba(18,22,28,.88))!important;
+ border:1px solid rgba(164,180,199,.16)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.38),0 8px 22px rgba(0,0,0,.16)!important;
+}
+#home .tile::before,.today-progress::before,.header-icon::before,.bottom::before,.bottom .fab::before,.streak-pill::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+}
+#home .tile::before{
+ background:radial-gradient(ellipse 85% 55% at 18% 0%,rgba(255,255,255,.075),transparent 66%),
+ linear-gradient(125deg,rgba(255,255,255,.025),transparent 42%,rgba(255,255,255,.012));
+}
+#home .today-progress{
+ background:linear-gradient(145deg,rgba(32,33,35,.92),rgba(17,19,22,.94))!important;
+ border:1px solid rgba(213,184,116,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.5),0 10px 25px rgba(0,0,0,.18)!important;
+}
+.today-progress::before{
+ background:radial-gradient(ellipse 65% 45% at 88% 8%,rgba(239,195,92,.09),transparent 70%),
+ linear-gradient(115deg,rgba(255,255,255,.045),transparent 48%);
+}
+#home .ring-inner{
+ background:radial-gradient(circle at 32% 22%,color-mix(in srgb,var(--tone) 18%,#20252c),#11151a 76%)!important;
+ border-color:color-mix(in srgb,var(--tone) 82%,#fff 18%);
+ box-shadow:inset 0 1px 5px rgba(255,255,255,.12),0 0 0 5px rgba(255,255,255,.025),0 4px 15px color-mix(in srgb,var(--tone) 13%,transparent)!important;
+}
+#home .ring-progress{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--tone) 26%,transparent))}
+.header-icon{
+ background:linear-gradient(145deg,rgba(40,47,57,.88),rgba(18,22,28,.92))!important;
+ border:1px solid rgba(178,192,210,.18)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.35),0 5px 14px rgba(0,0,0,.24)!important;
+}
+.header-icon::before{background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 55%)}
+.streak-pill{
+ background:linear-gradient(145deg,rgba(53,43,25,.82),rgba(27,23,17,.9))!important;
+ border:1px solid rgba(239,195,92,.30)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(0,0,0,.2);
+}
+.bottom{
+ background:linear-gradient(180deg,rgba(24,29,36,.94),rgba(13,16,21,.98))!important;
+ border-top:1px solid rgba(170,185,204,.18)!important;
+ box-shadow:0 -8px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)!important;
+ backdrop-filter:blur(24px) saturate(135%)!important;-webkit-backdrop-filter:blur(24px) saturate(135%)!important;
+}
+.bottom::before{background:linear-gradient(110deg,rgba(255,255,255,.035),transparent 42%,rgba(255,255,255,.018))}
+.bottom button b svg{width:25px;height:25px;stroke-width:1.9}
+.bottom button{font-size:12px!important;gap:6px!important}
+.bottom .fab{
+ background:linear-gradient(145deg,#f8d879 0%,#e5b94f 52%,#c79532 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -2px 4px rgba(116,77,14,.22),0 5px 16px rgba(0,0,0,.38)!important;
+}
+.bottom .fab::before{background:linear-gradient(145deg,rgba(255,255,255,.25),transparent 55%)}
+.data-widget .folder-ico svg{width:25px;height:25px}
+@media(max-width:390px){
+ #home .tile{background:linear-gradient(155deg,rgba(31,37,45,.78),rgba(18,22,28,.88))!important}
+}
+
+
+/* HOME — pass 3: denser composition and a more substantial liquid-glass add control */
+#home .homehead{margin-bottom:16px!important}
+#home .today-progress{padding:19px 18px 17px!important;margin-bottom:13px!important}
+#home .tiles{gap:12px!important}
+#home .tile{
+ min-height:226px!important;
+ padding:17px 12px 15px!important;
+ gap:9px!important;
+ border-radius:21px!important;
+}
+#home .ring-wrap,#home .ring-svg{width:108px!important;height:108px!important}
+#home .ring-inner{width:82px!important;height:82px!important;font-size:31px!important}
+#home .tile .pct{font-size:23px!important}
+#home .tile h3{font-size:14px!important;letter-spacing:.05px}
+#home .tile-meta{font-size:11.5px!important;margin-top:3px!important}
+#home .tile-meta span{padding:0 3px}
+#home .tile-meta strong{font-size:12px}
+.bottom{min-height:96px!important;padding-top:11px!important;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+.bottom .fab{
+ width:66px!important;height:66px!important;
+ border-radius:23px!important;
+ display:grid!important;place-items:center!important;
+ font-size:0!important;
+ color:#211a0c!important;
+ border:1px solid rgba(255,239,185,.56)!important;
+ background:
+  radial-gradient(ellipse 80% 45% at 28% 7%,rgba(255,255,255,.52),transparent 62%),
+  linear-gradient(155deg,#f5d477 0%,#e9c15d 38%,#d7a63e 76%,#bf8d2e 100%)!important;
+ box-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,.72),
+  inset 0 -3px 6px rgba(113,76,15,.24),
+  0 7px 18px rgba(0,0,0,.38),
+  0 0 0 5px rgba(235,190,82,.055)!important;
+}
+.bottom .fab::after{
+ content:"";width:26px;height:26px;display:block;
+ background:linear-gradient(#211a0c,#211a0c) center/3px 26px no-repeat,
+ linear-gradient(#211a0c,#211a0c) center/26px 3px no-repeat;
+ filter:drop-shadow(0 1px 0 rgba(255,255,255,.12));
+}
+.bottom .fab::before{
+ inset:3px!important;border:1px solid rgba(255,255,255,.20);
+ border-radius:19px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 48%,rgba(112,75,15,.07))!important;
+}
+@media(max-width:390px){
+ #home .tile{min-height:218px!important;padding:15px 9px 13px!important}
+ #home .ring-wrap,#home .ring-svg{width:100px!important;height:100px!important}
+ #home .ring-inner{width:76px!important;height:76px!important}
+ #home .tile-meta{font-size:10.5px!important}
+ .bottom .fab{width:62px!important;height:62px!important}
+}
+@media(max-height:760px){
+ #home .tile{min-height:204px!important}
+ #home .ring-wrap,#home .ring-svg{width:94px!important;height:94px!important}
+ #home .ring-inner{width:70px!important;height:70px!important}
+}
+
 </style>
 </head>
 <body>
@@ -313,7 +506,7 @@ body.no-bottom-nav .app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 <header>
  <div><div class="brand">LIFE <span>OS</span></div><div class="brand-tag">OPERATING YOUR LIFE</div><div class="date" id="headerDate"></div></div>
  <div class="header-actions">
-  <button class="header-icon" type="button" aria-label="Calendar" onclick="showNotice('Calendar is coming later.')">▦</button>
+  <button class="header-icon calendar-button" type="button" aria-label="Calendar" onclick="showNotice('Calendar is coming later.')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="4.75" width="17.5" height="16" rx="2.4"/><path d="M7.5 2.9v4M16.5 2.9v4M3.5 9h17M7.5 12.5h.01M12 12.5h.01M16.5 12.5h.01M7.5 16.5h.01M12 16.5h.01M16.5 16.5h.01" stroke-width="1.8"/></svg></button>
   <button class="header-icon" type="button" aria-label="Settings" onclick="show('settings')">⚙</button>
  </div>
 </header>
@@ -391,11 +584,11 @@ body.no-bottom-nav .app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 <section id="goalDetail" class="view"><div class="goal-detail-page-head"><button class="back-icon" onclick="show('domain')" aria-label="Back">‹</button><div><h1 id="goalDetailTitle">Goal</h1></div><span class="goal-detail-trophy" aria-hidden="true">🏆</span><button class="ghost" id="goalEditButton" aria-label="Goal options">⋯</button></div><div id="goalDetailBody"></div></section>
 </div>
 <nav class="bottom">
- <button id="nav-home" onclick="show('home')"><b>⌂</b>Home</button>
- <button id="nav-list" onclick="show('list')"><b>☷</b>List</button>
+ <button id="nav-home" onclick="show('home')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.8 10.5 8.2-7 8.2 7v9.2H4z"/><path d="M9 19.5v-6h6v6"/></svg></b>Home</button>
+ <button id="nav-list" onclick="show('list')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4.5 5h.01M4.5 12h.01M4.5 19h.01" stroke-width="3"/></svg></b>List</button>
  <button class="fab" onclick="openAddMenu()" aria-label="Add">＋</button>
- <button id="nav-stats" onclick="show('stats')"><b>◉</b>Stats</button>
- <button id="nav-data" onclick="show('data')"><b>▤</b>Data</button>
+ <button id="nav-stats" onclick="show('stats')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12h4v8M10 20V5h4v15M16 20V9h4v11"/></svg></b>Stats</button>
+ <button id="nav-data" onclick="show('data')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></b>Data</button>
 </nav>
 <div id="completionToast"><b>✓ +1</b><span>Task progress updated</span></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -406,7 +599,7 @@ const domains=[
  {id:'mindset',name:'Mindset & Habits',icon:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-3-3-8-1-8 3-4 1-5 6-2 9-2 4 1 8 5 8 1 3 4 3 5 1 1 2 4 2 5-1 4 0 7-4 5-8 3-3 2-8-2-9 0-4-5-6-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5v21M10 10c2 1 3 3 3 5m9-5c-2 1-3 3-3 5M9 20c2-1 4-1 5 1m9-1c-2-1-4-1-5 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',tone:'#e6a45c',desc:'Habits & mindset'},
  {id:'todo',name:'To-do',icon:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h4m4 0h14M5 16h4m4 0h14M5 24h4m4 0h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',tone:'#66a9f2',desc:'Daily tasks'}
 ];
-const key='lifeos_v3_3_preview_data',legacyKey='lifeos_v1_data';
+const key='lifeos_v1_data';
 let db=load(),currentDomain='health';
 db.goalHistory=db.goalHistory||[];
 (db.achievements||[]).filter(a=>a.kind==='goal').forEach(a=>{if(!db.goalHistory.some(h=>h.goalId===a.goalId))db.goalHistory.push({id:a.id||id(),goalId:a.goalId||null,name:(a.title||'Goal achieved').replace(/^Goal achieved: /,''),detail:a.detail||'',date:a.date||today()})});
@@ -414,7 +607,7 @@ db.goals.filter(g=>g.achievedDate).forEach(g=>{if(!db.goalHistory.some(h=>h.goal
 db.tasks.forEach(t=>(t.subtasks||[]).forEach(s=>{if(!Array.isArray(s.completedDates))s.completedDates=s.done?[today()]:[]}));
 function normalizeData(){db.tasks=(Array.isArray(db.tasks)?db.tasks:[]).map(t=>({...t,id:t.id||id(),name:t.name||'Untitled task',completedDates:Array.isArray(t.completedDates)?t.completedDates:[],subtasks:(Array.isArray(t.subtasks)?t.subtasks:[]).map(x=>({...x,id:x.id||id(),text:x.text||x.name||'Subtask',completedDates:Array.isArray(x.completedDates)?x.completedDates:(x.done?[today()]:[])})),days:Array.isArray(t.days)?t.days:[]}));db.goals=(Array.isArray(db.goals)?db.goals:[]).map(g=>({...g,id:g.id||id(),name:g.name||'Untitled goal',current:Number(g.current)||0,targetValue:Number(g.targetValue)||0,progressHistory:Array.isArray(g.progressHistory)?g.progressHistory:[]}));db.logs=Array.isArray(db.logs)?db.logs:[];db.files=Array.isArray(db.files)?db.files:[];db.goalHistory=Array.isArray(db.goalHistory)?db.goalHistory:[];db.settings={dailyMinimum:10,theme:'dark',accent:'gold',...(db.settings||{})}}
 normalizeData();
-function load(){try{let raw=localStorage.getItem(key);if(!raw){raw=localStorage.getItem(legacyKey);if(raw)localStorage.setItem(key,raw)}let x=JSON.parse(raw)||{};return {...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],goalHistory:x.goalHistory||[],achievements:x.achievements||[],settings:{dailyMinimum:10,theme:'dark',accent:'gold',...(x.settings||{})}}}catch(e){return{tasks:[],goals:[],logs:[],files:[],goalHistory:[],achievements:[],settings:{dailyMinimum:10,theme:'dark',accent:'gold'}}}}
+function load(){try{let x=JSON.parse(localStorage.getItem(key))||{};return {...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],goalHistory:x.goalHistory||[],achievements:x.achievements||[],settings:{dailyMinimum:10,theme:'dark',accent:'gold',...(x.settings||{})}}}catch(e){return{tasks:[],goals:[],logs:[],files:[],goalHistory:[],achievements:[],settings:{dailyMinimum:10,theme:'dark',accent:'gold'}}}}
 function save(){localStorage.setItem(key,JSON.stringify(db));render()}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function dateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -711,7 +904,7 @@ function render(){renderHome();if(document.getElementById('list').classList.cont
 
 let activeDataCategory='all',activeDataTab='files';
 function setDataTab(tab){activeDataTab=tab;document.getElementById('dataTabFiles').classList.toggle('selected',tab==='files');document.getElementById('dataTabLogs').classList.toggle('selected',tab==='logs');document.getElementById('filesPanel').classList.toggle('hidden',tab!=='files');document.getElementById('logsPanel').classList.toggle('hidden',tab!=='logs');renderDataContent()}
-function folderIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'}
+function folderIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.8v4h4M8 12h7M8 15.5h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'}
 function renderData(){document.getElementById('dataWidgets').innerHTML=domains.map(d=>`<div class="data-widget" onclick="filterFiles('${d.id}')"><div class="ico folder-ico" style="color:${d.tone}">${folderIcon()}</div><div><b>${d.name}</b><small>${countWord(db.files.filter(f=>(f.widget||f.category)===d.id).length,'file')} · ${countWord(db.logs.filter(l=>(l.widget||l.domain||'todo')===d.id).length,'log')}</small></div><span class="folder-arrow">›</span></div>`).join('');renderDataContent()}
 function renderDataContent(){renderFiles();renderLogs()}
 

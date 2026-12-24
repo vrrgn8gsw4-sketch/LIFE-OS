@@ -1,28 +1,19 @@
-# LIFE OS V3.3 — Design Preview Build
+# LIFE OS V3.3.1 — Home refinement build
 
-This is an isolated visual test build for the existing GitHub Pages site. It does **not** replace the live V3.2 app.
+This package contains the complete app-root files for the existing LIFE OS GitHub Pages site. It includes the latest Home refinements: the outlined calendar icon, denser dashboard cards, larger progress rings, and the redesigned central Add control. The rest of the app and its data format are preserved.
 
-## Publish safely in a preview folder
+## Files
+- `index.html` — application
+- `manifest.webmanifest` — install metadata
+- `sw.js` — offline app-shell cache (cache version bumped for this release)
+- `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — app icons
 
-1. Keep the current V3.2 app and repository root unchanged.
-2. In the existing `LIFE-OS` repository, create a folder named `preview`.
-3. Upload the contents of this ZIP (the eight app files) into that `preview` folder, not the repository root.
-4. Open `https://vrng8gsw4-sketch.github.io/LIFE-OS/preview/` in Safari.
-5. Refresh once while online. The preview has its own service-worker scope and its own local data key.
+## Before publishing
+1. Keep the current app files as a backup.
+2. Replace the matching files in the root of the existing `LIFE-OS` GitHub repository with these files. Upload the files, not the ZIP.
+3. Keep GitHub Pages on the same branch and root directory.
+4. Open the existing Pages URL in Safari while online and refresh. If installed on the Home Screen, close the app fully and reopen it while online.
 
-## Data safety
+The app continues to use the existing `lifeos_v1_data` localStorage key. Keep the same site origin and repository path to retain locally stored data. Do not clear Safari website data. Export a backup before publishing if possible.
 
-On the first open, the preview copies the current `lifeos_v1_data` into a separate key named `lifeos_v3_3_preview_data`. Further test changes are stored only in that preview key. The existing V3.2 app and its data remain unchanged. Do not use this preview for permanent daily records.
-
-When the design is approved, a separate root deployment package will be prepared to use the original `lifeos_v1_data` key. Until then, do not replace the repository root files.
-
-## What is included
-
-- Refined Home dashboard and compact four-widget layout.
-- Updated Tasks list, category markers, task favorites, task filters, and Add Task sheet.
-- Goals list and single-scroll Goal Details with target date, progress history, linked tasks/logs, and notes.
-- Stats Overview / Goals / History tabs.
-- Data, Settings, Appearance, and Backup visual refinements.
-- Existing task, goal, points, streak, logs, files, and backup workflows retained.
-
-**Version:** 3.3.0 design preview
+**Version:** 3.3.1 — Home refinement / review build.
