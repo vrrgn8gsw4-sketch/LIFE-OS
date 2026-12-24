@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="LIFE OS">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="application-version" content="3.3.1">
+<meta name="application-version" content="3.3.2">
 <title>LIFE OS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -499,6 +499,53 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  #home .ring-inner{width:70px!important;height:70px!important}
 }
 
+
+
+/* APPROVED HOME VISUAL — gold liquid glass / color-tinted glass cards */
+:root{--bg:#090a0d;--panel:#15191f;--panel2:#1a2028;--line:#303844;--accent:#f2c85e;--health:#ff626b;--goals:#48d995;--mindset:#f3b765;--todo:#70b9ff}
+html,body{background:#090a0d!important}
+body{background:radial-gradient(ellipse 100% 32% at 50% -8%,rgba(103,115,132,.13),transparent 72%),#090a0d!important}
+.brand{font-size:17px;letter-spacing:3px}.brand span{color:var(--accent)}
+.brand-tag{font-size:9px;letter-spacing:3px;color:#8d96a3;margin-top:3px;font-weight:700}
+.date{font-size:13px;margin-top:7px}
+.homehead{margin:7px 0 18px!important}
+.homehead h1{font-size:30px!important;letter-spacing:-1px}
+.homehead .sub{font-size:15px}
+.header-icon{width:52px;height:52px;border-radius:18px;background:linear-gradient(145deg,rgba(48,55,66,.88),rgba(18,22,29,.94))!important;border:1px solid rgba(190,202,220,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.45),0 7px 17px #0006!important}
+.header-icon.calendar-button svg{width:25px;height:25px;stroke-width:1.9}
+.streak-pill{background:linear-gradient(145deg,rgba(63,49,25,.88),rgba(27,23,18,.96))!important;border-color:rgba(241,199,91,.4)!important;color:#f4ca61!important;box-shadow:inset 0 1px 0 #ffffff22,0 5px 15px #0005!important}
+#home .today-progress{padding:19px!important;margin-bottom:14px!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(41,43,46,.94),rgba(17,19,23,.97))!important;border:1px solid rgba(218,196,145,.30)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.5),0 10px 26px #0005!important}
+#home .today-progress::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 58% 70% at 100% 0%,rgba(239,195,92,.14),transparent 70%),linear-gradient(120deg,rgba(255,255,255,.07),transparent 45%)}
+#home .today-progress-inner{position:relative;z-index:1}
+#home .today-kicker{color:#d5bd80;letter-spacing:2px}
+#home .today-title{font-size:20px}
+#home .today-count{font-size:13px}
+#home .abstract-mark{width:82px;height:82px;border-radius:24px;background:radial-gradient(circle at 35% 20%,rgba(255,220,133,.19),rgba(36,31,22,.9) 70%)!important;border:1px solid rgba(239,195,92,.42);box-shadow:inset 0 1px 0 #ffffff25,0 6px 20px #0005}
+#home .tiles{gap:13px!important}
+#home .tile{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(194px,24vh,224px)!important;padding:16px 10px 14px!important;border-radius:25px!important;background:linear-gradient(150deg,rgba(37,43,51,.94),rgba(17,21,27,.97) 70%)!important;border:1px solid rgba(185,199,217,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(0,0,0,.55),0 9px 23px rgba(0,0,0,.35)!important}
+#home .tile::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 75% 54% at 100% 100%,color-mix(in srgb,var(--tone) 23%,transparent),transparent 72%),radial-gradient(ellipse 90% 40% at 12% 0%,rgba(255,255,255,.11),transparent 72%),linear-gradient(145deg,rgba(255,255,255,.035),transparent 48%)}
+#home .tile::after{content:"";position:absolute;z-index:-1;width:155px;height:155px;right:-92px;bottom:-95px;border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);border-radius:50%;box-shadow:0 0 25px color-mix(in srgb,var(--tone) 10%,transparent);pointer-events:none}
+#home .ring-wrap,#home .ring-svg{width:clamp(88px,12vh,108px)!important;height:clamp(88px,12vh,108px)!important}
+#home .ring-inner{width:76%!important;height:76%!important;border-width:2.5px!important;background:radial-gradient(circle at 32% 20%,color-mix(in srgb,var(--tone) 22%,#242a32),#10151b 78%)!important;box-shadow:inset 0 1px 4px rgba(255,255,255,.20),0 0 0 6px rgba(255,255,255,.035),0 0 18px color-mix(in srgb,var(--tone) 20%,transparent)!important;font-size:30px!important}
+#home .ring-track{stroke:#414954!important;stroke-width:5.5}
+#home .ring-progress{stroke-width:5.5;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tone) 55%,transparent))}
+#home .tile .pct{font-size:23px!important;text-shadow:0 0 15px color-mix(in srgb,var(--tone) 22%,transparent)}
+#home .tile h3{font-size:14px!important;font-weight:750}
+#home .tile-meta{font-size:10.5px!important;color:#aab3c0!important}
+#home .tile-meta strong{color:#e0e5ed!important}
+.bottom{left:18px!important;right:18px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;min-height:94px!important;border:1px solid rgba(178,193,212,.22)!important;border-radius:27px!important;padding:9px 10px!important;background:linear-gradient(145deg,rgba(35,42,52,.96),rgba(13,17,23,.98))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px #0008!important;backdrop-filter:blur(28px) saturate(145%)!important;-webkit-backdrop-filter:blur(28px) saturate(145%)!important}
+.bottom::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,rgba(255,255,255,.07),transparent 42%,rgba(255,255,255,.025))}
+.bottom button{position:relative;z-index:1;gap:6px!important;font-size:12px!important;color:#aab3c0!important}
+.bottom button b{width:30px!important;height:30px!important}
+.bottom button b svg{width:28px!important;height:28px!important;stroke-width:2!important}
+.bottom button.active{color:#f4cc63!important}
+.bottom .fab{width:68px!important;height:68px!important;border-radius:24px!important;background:radial-gradient(ellipse 85% 45% at 28% 7%,rgba(255,255,255,.55),transparent 65%),linear-gradient(155deg,#ffe18a 0%,#edc65d 48%,#c89532 100%)!important;border:1px solid rgba(255,242,195,.7)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -3px 7px rgba(110,72,10,.25),0 7px 20px #0008,0 0 0 5px rgba(242,200,94,.08)!important;color:#211908!important}
+.bottom .fab::after{content:"";width:27px;height:27px;display:block;background:linear-gradient(#211908,#211908) center/3px 27px no-repeat,linear-gradient(#211908,#211908) center/27px 3px no-repeat}
+.bottom .fab::before{inset:3px!important;border:1px solid rgba(255,255,255,.27);border-radius:19px!important;background:linear-gradient(145deg,rgba(255,255,255,.20),transparent 55%)!important}
+.app{padding-bottom:calc(145px + env(safe-area-inset-bottom))!important}
+@media(max-width:390px){#home .tile{min-height:190px!important;padding:14px 8px 12px!important}#home .ring-wrap,#home .ring-svg{width:88px!important;height:88px!important}.bottom{left:12px!important;right:12px!important;min-height:88px!important}.bottom .fab{width:62px!important;height:62px!important}}
+@media(max-height:760px){#home .tile{min-height:178px!important}#home .ring-wrap,#home .ring-svg{width:84px!important;height:84px!important}#home .ring-inner{font-size:26px!important}.bottom{min-height:82px!important}.bottom .fab{width:58px!important;height:58px!important}}
+
 </style>
 </head>
 <body>
@@ -588,7 +635,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  <button id="nav-list" onclick="show('list')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4.5 5h.01M4.5 12h.01M4.5 19h.01" stroke-width="3"/></svg></b>List</button>
  <button class="fab" onclick="openAddMenu()" aria-label="Add">＋</button>
  <button id="nav-stats" onclick="show('stats')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12h4v8M10 20V5h4v15M16 20V9h4v11"/></svg></b>Stats</button>
- <button id="nav-data" onclick="show('data')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></b>Data</button>
+ <button id="nav-data" onclick="show('data')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h5l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.8 9h16.4"/></svg></b>Data</button>
 </nav>
 <div id="completionToast"><b>✓ +1</b><span>Task progress updated</span></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>

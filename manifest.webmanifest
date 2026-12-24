@@ -1,7 +1,7 @@
 {
   "name": "LIFE OS",
   "short_name": "LIFE OS",
-  "start_url": "./?release=3.3.1",
+  "start_url": "./?release=3.3.2",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
