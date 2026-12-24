@@ -73,6 +73,25 @@ header{padding:8px 2px 18px}
 @keyframes viewIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:360px){.tile{min-height:174px!important}.ring-wrap,.ring-svg{width:86px;height:86px}.ring-inner{width:62px;height:62px}}
 
+
+.settings-row{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px;margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text)}
+.settings-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.settings-row span:nth-child(2){flex:1}.settings-icon{width:40px;height:40px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;color:var(--accent);font-size:20px}.settings-chevron{font-size:24px;color:var(--muted)}
+.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.theme-choice{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:20px}.theme-choice small{font-size:11px;color:var(--muted)}.theme-choice.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.accent-options{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.accent-choice{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:9px 3px;color:var(--text);font-size:10px;display:flex;align-items:center;flex-direction:column;gap:7px}.accent-choice i{width:24px;height:24px;border-radius:50%;background:var(--swatch);display:block}.accent-choice.selected{border-color:var(--swatch)}
+:root{--accent:#efc35c}
+body.light{--bg:#f4f5f7;--panel:#fff;--panel2:#eceff3;--line:#d9dee6;--muted:#697383;--text:#171b22}
+body.light .bottom{background:#ffffffed}body.light .tile,body.light .today-progress{background:linear-gradient(145deg,#fff,#f1f3f6)!important}
+body.light .ring-inner{background:#fff}body.light .field input,body.light .field textarea,body.light .field select{background:#fff;color:#171b22}
+.task-row{display:flex;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line);touch-action:pan-y}
+.task-row:last-child{border-bottom:0}.task-drag{color:var(--muted);font-size:18px;cursor:grab;touch-action:none}
+.task-main{flex:1;min-width:0}.task-title{font-size:16px;font-weight:700}.task-tag{font-size:9px;letter-spacing:.5px;padding:4px 7px;border:1px solid;border-radius:6px;white-space:nowrap}
+.task-check{width:23px;height:23px;accent-color:var(--accent)}
+.subtree{margin:9px 0 3px 14px;padding-left:15px;border-left:1px solid #505761}
+.subtree .subtask{display:flex;align-items:center;gap:9px;padding:7px 0}
+.task-mini-progress{height:4px;background:#343a42;border-radius:9px;overflow:hidden;margin-top:6px}.task-mini-progress i{display:block;height:100%;background:var(--accent)}
+#completionToast{position:fixed;z-index:30;left:50%;top:46%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;background:#151a19;border:1px solid #39c979;border-radius:22px;padding:20px 28px;text-align:center;box-shadow:0 0 35px #39c97935;transition:opacity .2s,transform .25s}
+#completionToast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#completionToast b{display:block;font-size:30px;color:#39c979}#completionToast span{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -81,7 +100,7 @@ header{padding:8px 2px 18px}
  <div><div class="brand">LIFE <span>OS</span></div><div class="date" id="headerDate"></div></div>
  <div class="header-actions">
   <button class="header-icon" type="button" aria-label="Calendar" onclick="showNotice('Calendar is coming later.')">▦</button>
-  <button class="header-icon" type="button" aria-label="Settings" onclick="showNotice('Settings will be added in a later V3 step.')">⚙</button>
+  <button class="header-icon" type="button" aria-label="Settings" onclick="show('settings')">⚙</button>
  </div>
 </header>
 <section id="home" class="view active">
@@ -102,7 +121,7 @@ header{padding:8px 2px 18px}
 <section id="stats" class="view">
  <div class="homehead"><div class="eyebrow">YOUR PROGRESS</div><h1>Stats</h1><div class="sub">Your consistency, points and completed goals.</div></div>
  <div class="statgrid" id="statGrid"></div>
- <div class="card"><div class="row"><h2>Daily points</h2><span class="small" id="dailyPointLabel">0 / 10 pts</span></div><div class="pointsbar"><i id="dailyPointBar" style="width:0%"></i></div><div class="small" style="margin-top:8px">Subtask = 1 point · Task without subtasks = 2 points.</div></div>
+ <div class="card"><div class="row"><h2>Daily points</h2><span class="small" id="dailyPointLabel">0 / 10 pts</span></div><div class="pointsbar"><i id="dailyPointBar" style="width:0%"></i></div><div class="small" style="margin-top:8px">Subtask = 1 point · Parent task completion after all subtasks = +2 bonus points · Task without subtasks = 2 points.</div></div>
  <div class="card"><div class="row"><h2>Streaks</h2><button class="ghost" onclick="openStreakSettings()">⚙ Settings</button></div><div id="streakPanel"></div></div>
  <div class="card"><div class="row"><h2>Goals Achieved</h2><span class="small" id="goalsAchievedCount">0 records</span></div><div class="small">Permanent history of goals you have completed.</div><div id="achievedGoals"></div></div>
  <div class="card"><div class="row"><h2>Activity overview</h2><select id="statsRange" onchange="renderStats()" style="background:#0e1217;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px"><option value="7">7 days</option><option value="30">30 days</option><option value="all">All time</option></select></div><div class="statgrid" id="activityStats" style="margin-top:12px"></div></div>
@@ -115,6 +134,31 @@ header{padding:8px 2px 18px}
  <div class="card"><div class="row"><h2>Recent logs</h2><button class="secondary" onclick="openLog()">＋ Log</button></div><div id="logs"></div></div>
  <div class="card"><h2>Backup</h2><p class="small">Export or restore your data on this device.</p><div class="row"><button class="secondary" onclick="exportData()">Export backup</button><label class="secondary">Import<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div></div>
 </section>
+
+<section id="settings" class="view">
+ <div class="topline"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><div class="sub">Make LIFE OS yours.</div></div></div>
+ <button class="settings-row" onclick="show('backup')"><span class="settings-icon">▤</span><span><b>Backup & Export</b><small>Export, backup and restore your data</small></span><span class="settings-chevron">›</span></button>
+ <button class="settings-row" onclick="show('appearance')"><span class="settings-icon">◐</span><span><b>Appearance</b><small>Theme and accent colors</small></span><span class="settings-chevron">›</span></button>
+ <button class="settings-row" onclick="openStreakSettings()"><span class="settings-icon">🔥</span><span><b>Streak Settings</b><small>Daily points target</small></span><span class="settings-chevron">›</span></button>
+</section>
+<section id="backup" class="view">
+ <div class="topline"><div><button class="ghost" onclick="show('settings')">← Settings</button><h1>Backup & Export</h1></div></div>
+ <div class="card"><h2>Create Backup</h2><p class="small">Download a complete copy of your LIFE OS data.</p><button class="primary" onclick="exportData()">Download Backup</button></div>
+ <div class="card"><h2>Restore Backup</h2><p class="small">Restore your tasks, goals, logs, files and settings from a backup JSON file. This replaces the current local data.</p><label class="primary" style="display:inline-block;cursor:pointer">Choose backup file<input type="file" accept="application/json,.json" onchange="importData(event)" hidden></label></div>
+ <div class="card"><h2>Backup reminder</h2><p class="small">Your data is stored on this device. Export a backup regularly before clearing browser data or changing devices.</p></div>
+</section>
+<section id="appearance" class="view">
+ <div class="topline"><div><button class="ghost" onclick="show('settings')">← Settings</button><h1>Appearance</h1></div></div>
+ <div class="card"><h2>Theme</h2><div class="theme-options"><button class="theme-choice" id="theme-dark" onclick="setTheme('dark')">◐<b>Dark</b><small>Black / Graphite</small></button><button class="theme-choice" id="theme-light" onclick="setTheme('light')">☼<b>Light</b><small>White / Soft Grey</small></button></div></div>
+ <div class="card"><h2>Accent Color</h2><p class="small">Changes the app-wide accent. Section colors stay the same.</p><div class="accent-options">
+  <button class="accent-choice" style="--swatch:#efc35c" onclick="setAccent('gold')"><i></i><span>Gold</span></button>
+  <button class="accent-choice" style="--swatch:#5599f5" onclick="setAccent('blue')"><i></i><span>Blue</span></button>
+  <button class="accent-choice" style="--swatch:#a78bfa" onclick="setAccent('violet')"><i></i><span>Violet</span></button>
+  <button class="accent-choice" style="--swatch:#39c979" onclick="setAccent('emerald')"><i></i><span>Emerald</span></button>
+  <button class="accent-choice" style="--swatch:#e77fa5" onclick="setAccent('rose')"><i></i><span>Rose</span></button>
+ </div></div>
+</section>
+
 <section id="domain" class="view">
  <div class="topline"><div><button class="ghost" onclick="show('home')" style="padding:5px 0;margin-bottom:8px">← Back to Home</button><div class="eyebrow" id="domainEyebrow"></div><h1 id="domainTitle"></h1></div><button class="primary" onclick="openGoal(currentDomain)">＋ Goal</button></div>
  <div id="domainGoals"></div>
@@ -126,6 +170,7 @@ header{padding:8px 2px 18px}
  <button id="nav-stats" onclick="show('stats')"><b>◉</b>Stats</button>
  <button id="nav-data" onclick="show('data')"><b>▤</b>Data</button>
 </nav>
+<div id="completionToast"><b>✓ +1</b><span>Task progress updated</span></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 const domains=[
@@ -140,7 +185,7 @@ db.goalHistory=db.goalHistory||[];
 (db.achievements||[]).filter(a=>a.kind==='goal').forEach(a=>{if(!db.goalHistory.some(h=>h.goalId===a.goalId))db.goalHistory.push({id:a.id||id(),goalId:a.goalId||null,name:(a.title||'Goal achieved').replace(/^Goal achieved: /,''),detail:a.detail||'',date:a.date||today()})});
 db.goals.filter(g=>g.achievedDate).forEach(g=>{if(!db.goalHistory.some(h=>h.goalId===g.id))db.goalHistory.push({id:'history-'+g.id,goalId:g.id,name:g.name,detail:g.target||'',date:g.achievedDate})});
 db.tasks.forEach(t=>(t.subtasks||[]).forEach(s=>{if(!s.completedDates)s.completedDates=s.done?[today()]:[]}));
-function load(){try{let x=JSON.parse(localStorage.getItem(key))||{};return {...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],goalHistory:x.goalHistory||[],achievements:x.achievements||[],settings:{dailyMinimum:10,...(x.settings||{})}}}catch(e){return{tasks:[],goals:[],logs:[],files:[],goalHistory:[],achievements:[],settings:{dailyMinimum:10}}}}
+function load(){try{let x=JSON.parse(localStorage.getItem(key))||{};return {...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],goalHistory:x.goalHistory||[],achievements:x.achievements||[],settings:{dailyMinimum:10,theme:'dark',accent:'gold',...(x.settings||{})}}}catch(e){return{tasks:[],goals:[],logs:[],files:[],goalHistory:[],achievements:[],settings:{dailyMinimum:10,theme:'dark',accent:'gold'}}}}
 function save(){localStorage.setItem(key,JSON.stringify(db));render()}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function dateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -148,7 +193,7 @@ function today(){return dateKey()}
 function dayIndex(d=today()){return new Date(d+'T12:00:00').getDay()}
 function prettyDate(d=new Date()){return d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(view).classList.add('active');document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let n=document.getElementById('nav-'+view);if(n)n.classList.add('active');document.querySelector('.fab').style.display='grid';if(view==='list')renderList();if(view==='home')renderHome();if(view==='stats')renderStats();if(view==='data')renderData();if(view==='domain')renderDomain()}
+function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(view).classList.add('active');document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let n=document.getElementById('nav-'+view);if(n)n.classList.add('active');document.querySelector('.fab').style.display=['settings','backup','appearance'].includes(view)?'none':'grid';if(view==='list')renderList();if(view==='home')renderHome();if(view==='stats')renderStats();if(view==='data')renderData();if(view==='domain')renderDomain();if(view==='settings'||view==='appearance'||view==='backup')renderAppearance()}
 function openModal(content){document.getElementById('sheet').innerHTML=content;document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
@@ -157,7 +202,7 @@ function openTask(){
  closeModal();const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  openModal(`<div class="sheethead"><h2>New task</h2><button class="close" onclick="closeModal()">×</button></div>
  <div class="field"><label>Task name</label><input id="tName" placeholder="e.g. Do face routine"></div>
- <div class="field"><label>Belongs to</label><select id="tDomain">${domains.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</select></div>
+ <div class="field"><label>Belongs to (required)</label><select id="tDomain">${domains.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</select></div>
  <div class="field"><label>Linked goal (optional)</label><select id="tGoal"><option value="">No linked goal</option></select></div>
  <div class="field"><label>Subtasks (one per line)</label><textarea id="tSubs" placeholder="Wash face&#10;Apply moisturizer&#10;Apply sunscreen"></textarea></div>
  <div class="field"><label>Deadline (optional)</label><input id="tDeadline" type="date"></div>
@@ -165,7 +210,7 @@ function openTask(){
  <div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveTask()">Save task</button></div>`);
  document.getElementById('tDomain').addEventListener('change',updateGoalOptions);updateGoalOptions();
 }
-function updateGoalOptions(){let d=document.getElementById('tDomain')?.value;let s=document.getElementById('tGoal');if(!s)return;let old=s.value;s.innerHTML='<option value="">No linked goal</option>'+db.goals.filter(g=>g.domain===d).map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');if([...s.options].some(o=>o.value===old))s.value=old}
+function updateGoalOptions(){let d=document.getElementById('tDomain')?.value;let s=document.getElementById('tGoal');if(!s)return;let old=s.value;s.innerHTML='<option value="">No linked goal</option>'+db.goals.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');if([...s.options].some(o=>o.value===old))s.value=old}
 function saveTask(){let name=document.getElementById('tName').value.trim();if(!name){alert('Add a task name first.');return}let days=[...document.querySelectorAll('#weekdayChips .selected')].map(x=>Number(x.dataset.day));let subs=document.getElementById('tSubs').value.split('\n').map(x=>x.trim()).filter(Boolean).map(text=>({id:id(),text,done:false,notes:''}));db.tasks.push({id:id(),name,domain:document.getElementById('tDomain').value,goalId:document.getElementById('tGoal').value||null,subtasks:subs,deadline:document.getElementById('tDeadline').value||null,days,created:today(),completedDates:[],notes:'',active:true});closeModal();save();show('list')}
 function occurs(t,d=today()){if(t.days?.length)return t.days.includes(dayIndex(d)) && (!t.deadline||d<=t.deadline);return t.created===d && (!t.deadline||d<=t.deadline)}
 function isDone(t,d=today()){return (t.completedDates||[]).includes(d)}
@@ -177,15 +222,86 @@ function checkGoalAchievement(g){
  if(reached&&!g.achievedDate){g.achievedDate=today();db.goalHistory=db.goalHistory||[];if(!db.goalHistory.some(h=>h.goalId===g.id))db.goalHistory.unshift({id:'history-'+g.id,goalId:g.id,name:g.name,detail:g.target||'Target completed',date:today()})}
 }
 
-function toggleSub(tid,sid,checked){let t=db.tasks.find(x=>x.id===tid),s=t?.subtasks.find(x=>x.id===sid);if(!s)return;s.completedDates=s.completedDates||[];s.done=checked;if(checked&&!s.completedDates.includes(today()))s.completedDates.push(today());if(!checked)s.completedDates=s.completedDates.filter(d=>d!==today());let all=t.subtasks.length>0&&t.subtasks.every(x=>subIsDone(x));if(all&&!isDone(t))t.completedDates.push(today());if(!all&&isDone(t))t.completedDates=t.completedDates.filter(x=>x!==today());updateGoalFromTask(t);save()}
+function toggleSub(tid,sid,checked){
+ let t=db.tasks.find(x=>x.id===tid),s=t?.subtasks.find(x=>x.id===sid);if(!s)return;
+ let parentWasDone=isDone(t);s.completedDates=s.completedDates||[];s.done=checked;
+ if(checked&&!s.completedDates.includes(today()))s.completedDates.push(today());
+ if(!checked)s.completedDates=s.completedDates.filter(d=>d!==today());
+ let all=t.subtasks.length>0&&t.subtasks.every(x=>subIsDone(x));
+ if(all&&!isDone(t)){t.completedDates=t.completedDates||[];t.completedDates.push(today())}
+ if(!all&&isDone(t))t.completedDates=t.completedDates.filter(x=>x!==today());
+ updateGoalFromTask(t);save();
+ if(checked)completionFeedback(1+(all&&!parentWasDone?2:0));
+}
 function openNotes(type,tid,sid=null){let t=db.tasks.find(x=>x.id===tid),item=sid?t?.subtasks.find(x=>x.id===sid):t;if(!item)return;openModal(`<div class="sheethead"><h2>Notes</h2><button class="close" onclick="closeModal()">×</button></div><div class="small" style="margin-bottom:12px">${esc(item.text||item.name)}</div><div class="field"><textarea id="noteText" placeholder="Write your notes...">${esc(item.notes||'')}</textarea></div><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveNotes('${tid}','${sid||''}')">Save notes</button></div>`)}
 function saveNotes(tid,sid){let t=db.tasks.find(x=>x.id===tid),item=sid?t?.subtasks.find(x=>x.id===sid):t;if(item)item.notes=document.getElementById('noteText').value;closeModal();save()}
-function renderList(){let tasks=db.tasks.filter(t=>t.active&&occurs(t));let done=tasks.filter(t=>isDone(t)).length;document.getElementById('listDate').textContent=prettyDate();document.getElementById('todayCount').textContent=`${done} / ${tasks.length} completed`;let pct=tasks.length?Math.round(done/tasks.length*100):0;document.getElementById('todayPct').textContent=pct+'%';document.getElementById('todayBar').style.width=pct+'%';document.getElementById('todayTasks').innerHTML=tasks.length?tasks.map(t=>{let d=domains.find(x=>x.id===t.domain)||domains[0],subs=t.subtasks||[];return `<div class="task"><div class="taskline"><input class="check" type="checkbox" ${isDone(t)?'checked':''} onchange="setDone(db.tasks.find(x=>x.id==='${t.id}'),this.checked)"><div class="taskname ${isDone(t)?'done':''}"><button class="tapname" onclick="openNotes('task','${t.id}')">${esc(t.name)}</button>${t.notes?'<span class="noteMark" title="Has notes">▤</span>':''}</div><span class="tag" style="border-color:${d.tone};color:${d.tone}">${d.name}</span></div>${t.deadline?`<div class="small" style="margin:5px 0 0 32px">Deadline: ${esc(t.deadline)}</div>`:''}${subs.length?`<div class="subtasks">${subs.map(s=>`<div class="subtask"><input class="check" type="checkbox" ${subIsDone(s)?'checked':''} onchange="toggleSub('${t.id}','${s.id}',this.checked)"><button class="tapname ${subIsDone(s)?'muted':''}" onclick="openNotes('sub','${t.id}','${s.id}')">${esc(s.text)}${s.notes?'<span class="noteMark" title="Has notes">▤</span>':''}</button></div>`).join('')}</div>`:''}</div>`}).join(''):'<div class="empty">No tasks scheduled for today. Tap + to add one.</div>'}
-function openGoal(domain){closeModal();let d=domains.find(x=>x.id===domain)||domains[0];openModal(`<div class="sheethead"><h2>New goal</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Domain</label><select id="gDomain">${domains.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${x.name}</option>`).join('')}</select></div><div class="field"><label>Goal name</label><input id="gName" placeholder="e.g. Face routine"></div><div class="field"><label>Target</label><input id="gTarget" placeholder="e.g. Complete for 30 days"></div><div class="field"><label>Measurement method</label><select id="gMeasure"><option value="days">Completed days</option><option value="workouts">Workouts</option><option value="pages">Study pages</option><option value="hours">Study hours</option><option value="money">Money saved</option><option value="manual">Manual progress</option></select></div><div class="field"><label>Target value</label><input id="gTargetValue" type="number" min="1" placeholder="30"></div><div class="field"><label>Frequency (optional)</label><input id="gFrequency" placeholder="e.g. Daily / 4 times per week"></div><div class="field"><label>Notes</label><textarea id="gNotes" placeholder="Why this goal matters, details..."></textarea></div><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveGoal()">Create goal</button></div>`)}
-function saveGoal(){let name=document.getElementById('gName').value.trim();if(!name){alert('Add a goal name first.');return}db.goals.push({id:id(),domain:document.getElementById('gDomain').value,name,target:document.getElementById('gTarget').value,measure:document.getElementById('gMeasure').value,targetValue:Number(document.getElementById('gTargetValue').value)||0,current:0,frequency:document.getElementById('gFrequency').value,notes:document.getElementById('gNotes').value,created:today(),achievedDate:null});closeModal();save();openDomain(db.goals[db.goals.length-1].domain)}
+let draggedTaskId=null;
+function renderList(){
+ let tasks=db.tasks.filter(t=>t.active!==false&&occurs(t));
+ let done=tasks.filter(t=>isDone(t)).length;
+ document.getElementById('listDate').textContent=prettyDate();
+ document.getElementById('todayCount').textContent=`${done} / ${tasks.length} completed`;
+ let pct=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById('todayPct').textContent=pct+'%';
+ document.getElementById('todayBar').style.width=pct+'%';
+ let host=document.getElementById('todayTasks');
+ host.innerHTML=tasks.length?tasks.map(t=>{
+  let d=domains.find(x=>x.id===t.domain)||domains[0],subs=t.subtasks||[],completedSubs=subs.filter(x=>subIsDone(x)).length;
+  let parentDone=isDone(t),hasSubs=subs.length>0;
+  return `<div class="task-row" draggable="true" data-task-id="${t.id}" ondragstart="taskDragStart(event,'${t.id}')" ondragover="taskDragOver(event)" ondrop="taskDrop(event,'${t.id}')" ondragend="taskDragEnd()">
+   <span class="task-drag" aria-label="Drag to reorder">⠿</span>
+   <div class="task-main">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0">
+     ${!hasSubs?`<span class="task-tag" style="border-color:${d.tone};color:${d.tone}">${esc(d.name)}</span>`:`<button class="ghost" style="padding:0 4px" onclick="toggleTaskSubs('${t.id}')">${t.expanded===false?'▸':'▾'}</button>`}
+     <button class="tapname task-title ${parentDone?'done':''}" onclick="openNotes('task','${t.id}')">${esc(t.name)}</button>
+     ${t.notes?`<button class="ghost" title="Task notes" onclick="openNotes('task','${t.id}')">▤</button>`:''}
+    </div>
+    ${hasSubs?`<div class="task-mini-progress"><i style="width:${Math.round(completedSubs/subs.length*100)}%"></i></div><div class="small" style="margin-top:4px">${completedSubs} / ${subs.length} subtasks</div>
+     ${t.expanded===false?'':`<div class="subtree">${subs.map(s=>`<div class="subtask"><input class="task-check" type="checkbox" ${subIsDone(s)?'checked':''} onchange="toggleSub('${t.id}','${s.id}',this.checked)"><button class="tapname ${subIsDone(s)?'muted':''}" onclick="openNotes('sub','${t.id}','${s.id}')">${esc(s.text)}${s.notes?'　▤':''}</button></div>`).join('')}</div>`}`:''}
+    ${t.deadline?`<div class="small" style="margin-top:5px">Deadline: ${esc(t.deadline)}</div>`:''}
+   </div>
+   ${hasSubs?`<span class="small">${completedSubs}/${subs.length}</span>`:`<input class="task-check" type="checkbox" ${parentDone?'checked':''} onchange="setDone(db.tasks.find(x=>x.id==='${t.id}'),this.checked)">`}
+  </div>`;
+ }).join(''):'<div class="empty">No tasks scheduled for today. Tap + to add one.</div>';
+}
+function toggleTaskSubs(tid){let t=db.tasks.find(x=>x.id===tid);if(t){t.expanded=t.expanded===false?true:false;renderList()}}
+function taskDragStart(e,tid){draggedTaskId=tid;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',tid);e.currentTarget.style.opacity='.45'}
+function taskDragOver(e){e.preventDefault();e.dataTransfer.dropEffect='move'}
+function taskDrop(e,targetId){
+ e.preventDefault();let from=draggedTaskId||e.dataTransfer.getData('text/plain');if(!from||from===targetId)return;
+ let a=db.tasks.findIndex(t=>t.id===from),b=db.tasks.findIndex(t=>t.id===targetId);if(a<0||b<0)return;
+ let [item]=db.tasks.splice(a,1);db.tasks.splice(b,0,item);draggedTaskId=null;save();
+}
+function taskDragEnd(){draggedTaskId=null;document.querySelectorAll('.task-row').forEach(x=>x.style.opacity='1')}
+
+function openGoal(domain){
+ closeModal();let d=domains.find(x=>x.id===domain)||domains[1];
+ let suggested=d.id==='health'?'health':d.id==='mindset'?'mindset':'personal';
+ openModal(`<div class="sheethead"><h2>New goal</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="field"><label>Goal category</label><select id="gCategory" onchange="syncGoalWidget()">
+  <option value="health" ${suggested==='health'?'selected':''}>Health & Fitness</option>
+  <option value="mindset" ${suggested==='mindset'?'selected':''}>Mindset & Habits</option>
+  <option value="study" ${suggested==='study'?'selected':''}>Study</option>
+  <option value="finance" ${suggested==='finance'?'selected':''}>Finance</option>
+  <option value="personal" ${suggested==='personal'?'selected':''}>Personal</option>
+ </select></div>
+ <input type="hidden" id="gDomain" value="${d.id}">
+ <div class="field"><label>Goal name</label><input id="gName" placeholder="e.g. Pass USMLE Step 1"></div>
+ <div class="field"><label>Target</label><input id="gTarget" placeholder="e.g. Complete 30 days"></div>
+ <div class="field"><label>Measurement method</label><select id="gMeasure"><option value="days">Completed days</option><option value="workouts">Workouts</option><option value="sessions">Sessions</option><option value="pages">Study pages</option><option value="hours">Study hours</option><option value="money">Money saved</option><option value="manual">Manual progress</option></select></div>
+ <div class="field"><label>Target value</label><input id="gTargetValue" type="number" min="1" placeholder="30"></div>
+ <div class="field"><label>Frequency (optional)</label><input id="gFrequency" placeholder="e.g. Daily / 4 times per week"></div>
+ <div class="field"><label>Notes</label><textarea id="gNotes" placeholder="Why this goal matters, details..."></textarea></div>
+ <div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveGoal()">Create goal</button></div>`);
+}
+function syncGoalWidget(){
+ let c=document.getElementById('gCategory')?.value,d=document.getElementById('gDomain');
+ if(d)d.value=c==='health'?'health':c==='mindset'?'mindset':'goals';
+}
+function saveGoal(){let name=document.getElementById('gName').value.trim();if(!name){alert('Add a goal name first.');return}let category=document.getElementById('gCategory')?.value||'personal',domain=category==='health'?'health':category==='mindset'?'mindset':'goals';db.goals.push({id:id(),domain,category,name,target:document.getElementById('gTarget').value,measure:document.getElementById('gMeasure').value,targetValue:Number(document.getElementById('gTargetValue').value)||0,current:0,frequency:document.getElementById('gFrequency').value,notes:document.getElementById('gNotes').value,created:today(),achievedDate:null});closeModal();save();openDomain(domain)}
 function openDomain(d){currentDomain=d;let x=domains.find(z=>z.id===d);document.getElementById('domainEyebrow').textContent=x.name;document.getElementById('domainTitle').textContent=x.name;renderDomain();show('domain')}
 function renderDomain(){let gs=db.goals.filter(g=>g.domain===currentDomain);let tasks=db.tasks.filter(t=>t.domain===currentDomain);let taskSummary=tasks.length?`<div class="card"><div class="row"><h2>Tasks in this area</h2><span class="small">${tasks.length} total</span></div>${tasks.map(t=>`<div class="task"><div class="row"><b>${esc(t.name)}</b><span class="tag">${(t.completedDates||[]).length} completions</span></div>${t.goalId?`<div class="small">Linked to: ${esc(db.goals.find(g=>g.id===t.goalId)?.name||'Goal')}</div>`:'<div class="small">No linked goal</div>'}</div>`).join('')}</div>`:'';
-document.getElementById('domainGoals').innerHTML=(gs.length?gs.map(g=>{let linked=db.tasks.filter(t=>t.goalId===g.id);let target=g.targetValue||0,p=target?Math.min(100,Math.round(g.current/target*100)):0;return `<div class="goal"><div class="row"><b>${esc(g.name)}</b><span class="tag">${esc(g.measure)}</span></div><div class="small" style="margin-top:5px">Target: ${esc(g.target||'Not specified')}</div><div class="row" style="margin-top:12px"><b>${g.current}${target?' / '+target:''}</b><span class="small">${p}%</span></div><div class="progress"><i style="width:${p}%;--tone:${xTone(currentDomain)}"></i></div><div class="small" style="margin-top:10px">Frequency: ${esc(g.frequency||'Not specified')} · Linked tasks: ${linked.length}</div>${linked.length?`<div class="small" style="margin-top:8px">${linked.map(t=>esc(t.name)).join(' · ')}</div>`:''}<div class="small" style="margin-top:10px">${esc(g.notes||'No progress notes yet.')}</div><button class="ghost" style="margin-top:10px" onclick="editGoalNotes('${g.id}')">Edit progress notes</button></div>`}).join(''):'<div class="empty">No goals yet. Tap + Goal to create one.</div>')+taskSummary}
+document.getElementById('domainGoals').innerHTML=(gs.length?gs.map(g=>{let linked=db.tasks.filter(t=>t.goalId===g.id);let target=g.targetValue||0,p=target?Math.min(100,Math.round(g.current/target*100)):0;return `<div class="goal"><div class="row"><b>${esc(g.name)}</b><span class="tag">${esc(g.category||g.measure)}</span></div><div class="small" style="margin-top:5px">Target: ${esc(g.target||'Not specified')}</div><div class="row" style="margin-top:12px"><b>${g.current}${target?' / '+target:''}</b><span class="small">${p}%</span></div><div class="progress"><i style="width:${p}%;--tone:${xTone(currentDomain)}"></i></div><div class="small" style="margin-top:10px">Frequency: ${esc(g.frequency||'Not specified')} · Linked tasks: ${linked.length}</div>${linked.length?`<div class="small" style="margin-top:8px">${linked.map(t=>esc(t.name)).join(' · ')}</div>`:''}<div class="small" style="margin-top:10px">${esc(g.notes||'No progress notes yet.')}</div><button class="ghost" style="margin-top:10px" onclick="editGoalNotes('${g.id}')">Edit progress notes</button></div>`}).join(''):'<div class="empty">No goals yet. Tap + Goal to create one.</div>')+taskSummary}
 function xTone(d){return domains.find(x=>x.id===d)?.tone||'#8fb7a2'}
 function editGoalNotes(gid){let g=db.goals.find(x=>x.id===gid);openModal(`<div class="sheethead"><h2>Progress notes</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><textarea id="gNoteEdit">${esc(g.notes||'')}</textarea></div><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="db.goals.find(x=>x.id==='${gid}').notes=document.getElementById('gNoteEdit').value;closeModal();save()">Save</button></div>`)}
 function openLog(){closeModal();openModal(`<div class="sheethead"><h2>New log</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Log type</label><select id="lType"><option>Workout</option><option>Study pages</option><option>Study hours</option><option>Finance / savings</option><option>Measurement</option><option>Nutrition</option><option>Note</option></select></div><div class="field"><label>Title</label><input id="lTitle" placeholder="What did you record?"></div><div class="field"><label>Value (optional)</label><input id="lValue" type="number" step="any" placeholder="e.g. 10"></div><div class="field"><label>Unit / details</label><input id="lDetails" placeholder="pages, hours, EGP, kg..."></div><div class="field"><label>Linked goal (optional)</label><select id="lGoal"><option value="">No linked goal</option>${db.goals.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div><div class="field"><label>Notes</label><textarea id="lNotes"></textarea></div><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveLog()">Save log</button></div>`)}
@@ -209,9 +325,9 @@ function streakData(){let min=Math.max(1,Number(db.settings?.dailyMinimum)||10),
 function allPoints(){let n=0;for(let i=0;i<366;i++)n+=pointsForDay(dateOffset(today(),-i));return n}
 function renderStats(){
  let s=streakData(),done=db.tasks.reduce((n,t)=>n+(t.completedDates||[]).length,0),goalsDone=db.goalHistory||[];
- document.getElementById('statGrid').innerHTML=`<div class="statbox"><span class="small">Current streak</span><strong>🔥 ${s.cur} days</strong></div><div class="statbox"><span class="small">Longest streak</span><strong>${s.best} days</strong></div><div class="statbox"><span class="small">Total points</span><strong>${allPoints()} pts</strong></div><div class="statbox"><span class="small">Goals achieved</span><strong>${goalsDone.length}</strong></div>`;
+ document.getElementById('statGrid').innerHTML=`<div class="statbox"><span class="small">Current streak</span><strong>🔥 ${s.cur} days</strong></div><div class="statbox"><span class="small">Longest streak</span><strong>${s.best} days</strong></div><div class="statbox"><span class="small">Active goals</span><strong>${db.goals.filter(g=>!g.achievedDate).length}</strong></div><div class="statbox"><span class="small">Goals achieved</span><strong>${goalsDone.length}</strong></div><div class="statbox"><span class="small">Total points</span><strong>${allPoints()} pts</strong></div>`;
  document.getElementById('dailyPointLabel').textContent=`${s.todayPoints} / ${s.min} pts`;document.getElementById('dailyPointBar').style.width=Math.min(100,Math.round(s.todayPoints/s.min*100))+'%';
- document.getElementById('streakPanel').innerHTML=`<div class="streak-hero"><div class="row"><div><div class="eyebrow">TODAY'S PROGRESS</div><div style="font-size:29px;font-weight:800;margin-top:4px">${s.todayPoints} <span class="small">/ ${s.min} pts</span></div></div><div style="font-size:34px">🔥</div></div><div class="pointsbar"><i style="width:${Math.min(100,s.todayPoints/s.min*100)}%"></i></div><div class="small" style="margin-top:9px">${s.todayPoints>=s.min?'Daily target reached. Keep it going!':`${Math.max(0,s.min-s.todayPoints)} points left to protect your streak.`}</div></div><div class="row"><span class="small">Minimum per day</span><b>${s.min} points</b></div><div class="small" style="margin-top:7px">Subtask = 1 point · Task without subtasks = 2 points. Tasks with subtasks earn points from subtasks only.</div>`;
+ document.getElementById('streakPanel').innerHTML=`<div class="streak-hero"><div class="row"><div><div class="eyebrow">TODAY'S PROGRESS</div><div style="font-size:29px;font-weight:800;margin-top:4px">${s.todayPoints} <span class="small">/ ${s.min} pts</span></div></div><div style="font-size:34px">🔥</div></div><div class="pointsbar"><i style="width:${Math.min(100,s.todayPoints/s.min*100)}%"></i></div><div class="small" style="margin-top:9px">${s.todayPoints>=s.min?'Daily target reached. Keep it going!':`${Math.max(0,s.min-s.todayPoints)} points left to protect your streak.`}</div></div><div class="row"><span class="small">Minimum per day</span><b>${s.min} points</b></div><div class="small" style="margin-top:7px">Subtask = 1 point · Completing the parent task after all subtasks adds 2 bonus points · Task without subtasks = 2 points.</div>`;
   document.getElementById('goalsAchievedCount').textContent=goalsDone.length+' records';document.getElementById('achievedGoals').innerHTML=goalsDone.length?goalsDone.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(g=>`<div class="task"><div class="row"><b>🏆 ${esc(g.name)}</b><span class="tag">${esc(g.date||'Completed')}</span></div>${g.detail?`<div class="small">${esc(g.detail)}</div>`:''}</div>`).join(''):'<div class="empty">No goals achieved yet. Completed goals will be saved here permanently.</div>';
  let range=document.getElementById('statsRange')?.value||'7',cut=range==='all'?'0000-00-00':dateOffset(today(),-(Number(range)-1)),recent=db.tasks.reduce((n,t)=>n+(t.completedDates||[]).filter(d=>d>=cut&&d<=today()).length,0),logs=db.logs.filter(l=>l.date>=cut&&l.date<=today()).length,pts=0;for(let i=0;i<(range==='all'?366:Number(range));i++)pts+=pointsForDay(dateOffset(today(),-i));
  document.getElementById('activityStats').innerHTML=`<div class="statbox"><span class="small">Completed tasks</span><strong>${recent}</strong></div><div class="statbox"><span class="small">Points earned</span><strong>${pts}</strong></div><div class="statbox"><span class="small">Logs recorded</span><strong>${logs}</strong></div><div class="statbox"><span class="small">Active goals</span><strong>${db.goals.filter(g=>!g.achievedDate).length}</strong></div>`;
@@ -253,6 +369,23 @@ function renderHome(){
   </div>`;
  }).join('');
 }
+
+const accentMap={gold:'#efc35c',blue:'#5599f5',violet:'#a78bfa',emerald:'#39c979',rose:'#e77fa5'};
+function setTheme(theme){db.settings.theme=theme;save();renderAppearance()}
+function setAccent(name){db.settings.accent=name;save();renderAppearance()}
+function renderAppearance(){
+ let theme=db.settings.theme||'dark',accent=db.settings.accent||'gold';
+ document.body.classList.toggle('light',theme==='light');
+ document.documentElement.style.setProperty('--accent',accentMap[accent]||accentMap.gold);
+ ['dark','light'].forEach(x=>{let el=document.getElementById('theme-'+x);if(el)el.classList.toggle('selected',theme===x)});
+ document.querySelectorAll('.accent-choice').forEach(el=>el.classList.remove('selected'));
+ let choices=[...document.querySelectorAll('.accent-choice')];let idx=['gold','blue','violet','emerald','rose'].indexOf(accent);if(choices[idx])choices[idx].classList.add('selected');
+}
+function completionFeedback(points){
+ let el=document.getElementById('completionToast');if(!el)return;
+ el.innerHTML=`<b>✓ +${points}</b><span>Points earned</span>`;el.classList.add('show');
+ clearTimeout(window.__lifeToastTimer);window.__lifeToastTimer=setTimeout(()=>el.classList.remove('show'),950);
+}
 function render(){renderHome();if(document.getElementById('list').classList.contains('active'))renderList();if(document.getElementById('domain').classList.contains('active'))renderDomain();if(document.getElementById('stats').classList.contains('active'))renderStats();if(document.getElementById('data').classList.contains('active'))renderData()}
 
 
@@ -265,9 +398,9 @@ function renderFiles(){let files=db.files.filter(f=>activeDataCategory==='all'||
 function deleteFile(fid){if(confirm('Delete this file?')){db.files=db.files.filter(f=>f.id!==fid);save()}}
 
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life-os-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.goals||!x.logs)throw 0;db={...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],goalHistory:x.goalHistory||[],achievements:x.achievements||[],settings:{dailyMinimum:10,...(x.settings||{})}};save();alert('Backup restored.')}catch(_){alert('Invalid backup file.')}};r.readAsText(f)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.goals||!x.logs)throw 0;db={...x,tasks:x.tasks||[],goals:x.goals||[],logs:x.logs||[],files:x.files||[],goalHistory:x.goalHistory||[],achievements:x.achievements||[],settings:{dailyMinimum:10,theme:'dark',accent:'gold',...(x.settings||{})}};save();alert('Backup restored.')}catch(_){alert('Invalid backup file.')}};r.readAsText(f)}
 document.getElementById('headerDate').textContent=prettyDate();
-render();renderList();show('home');
+render();renderList();renderAppearance();show('home');
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 </script>
 </body></html>
