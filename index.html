@@ -571,6 +571,35 @@ body{background:radial-gradient(ellipse 90% 34% at 50% -10%,rgba(116,132,154,.12
 @media(max-width:390px){.bottom{width:calc(100% - 24px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 60px minmax(0,1fr) minmax(0,1fr)!important;min-height:82px!important;padding:7px 7px!important;gap:3px!important}.bottom .fab{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;border-radius:20px!important}.bottom button:not(.fab){font-size:9.5px!important}.bottom button:not(.fab) b{width:27px!important;height:27px!important}.bottom button:not(.fab) b svg{width:24px!important;height:24px!important}}
 @media(max-height:760px){#home .tile{min-height:clamp(174px,22vh,198px)!important}.bottom{min-height:78px!important}.bottom button:not(.fab){min-height:60px!important}.bottom .fab{width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important}}
 
+
+
+/* V3.3.4 — Home contrast, near-black glossy tiles, compact viewport, moving glass tab */
+:root{color-scheme:dark}
+.brand,.brand span{color:#f3f5f8!important}.brand span{color:#e7bf62!important}
+.brand-tag,.date,.eyebrow{color:#aeb5c1!important}
+.home-greeting h1,#greetingTitle{color:#f4f6fa!important;text-shadow:0 1px 12px rgba(255,255,255,.07)!important}
+.home-greeting .sub{color:#b9c0cb!important}
+.today-title{color:#f4f6fa!important}
+.today-count{color:#b9c1cd!important}
+.today-kicker{color:#d9c27e!important}
+#home .tile{background:linear-gradient(145deg,rgba(25,27,31,.97),rgba(8,10,13,.985) 68%,rgba(13,15,19,.98))!important;border-color:rgba(180,190,205,.17)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.105),inset 0 -1px 0 rgba(0,0,0,.75),0 10px 24px rgba(0,0,0,.38)!important}
+#home .tile::before{background:radial-gradient(ellipse 80% 42% at 14% 0%,rgba(255,255,255,.075),transparent 72%),linear-gradient(130deg,rgba(255,255,255,.025),transparent 48%,rgba(255,255,255,.012))!important}
+#home .tile::after{border-color:color-mix(in srgb,var(--tone) 23%,transparent)!important;box-shadow:0 0 17px color-mix(in srgb,var(--tone) 6%,transparent)!important}
+#home .tile h3,#home .tile .tile-title{color:#f0f2f6!important;text-shadow:0 1px 8px rgba(255,255,255,.05)!important}
+#home .tile-meta{color:#b8c0cb!important}#home .tile-meta strong{color:#eef1f5!important}
+#home .tile .pct{filter:brightness(1.06)}
+#home{padding-bottom:calc(98px + env(safe-area-inset-bottom))!important}
+#home .tiles{margin-bottom:4px!important;gap:11px!important}
+#home .tile{min-height:clamp(182px,22vh,210px)!important}
+.bottom{isolation:isolate!important}
+.bottom button:not(.fab){z-index:2!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;transition:color .22s ease,transform .22s ease!important}
+.bottom button:not(.fab).active{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#f5d27a!important;transform:translateY(-1px)!important}
+.bottom .nav-indicator{position:absolute;z-index:1;top:7px;left:0;width:0;height:calc(100% - 14px);border-radius:20px;pointer-events:none;background:linear-gradient(145deg,rgba(245,205,112,.19),rgba(245,205,112,.055));border:1px solid rgba(244,207,116,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 14px rgba(0,0,0,.18),0 0 17px rgba(239,195,91,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:left .34s cubic-bezier(.2,.8,.2,1),width .34s cubic-bezier(.2,.8,.2,1),opacity .2s ease;opacity:0}
+.bottom button:not(.fab){position:relative!important;z-index:2!important}
+.bottom .fab{z-index:3!important}
+@media(max-height:760px){#home{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}#home .tile{min-height:clamp(168px,20vh,190px)!important}}
+@media(prefers-reduced-motion:reduce){.bottom .nav-indicator{transition:none!important}.bottom button:not(.fab){transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -656,6 +685,7 @@ body{background:radial-gradient(ellipse 90% 34% at 50% -10%,rgba(116,132,154,.12
 <section id="goalDetail" class="view"><div class="goal-detail-page-head"><button class="back-icon" onclick="show('domain')" aria-label="Back">‹</button><div><h1 id="goalDetailTitle">Goal</h1></div><span class="goal-detail-trophy" aria-hidden="true">🏆</span><button class="ghost" id="goalEditButton" aria-label="Goal options">⋯</button></div><div id="goalDetailBody"></div></section>
 </div>
 <nav class="bottom">
+ <div class="nav-indicator" aria-hidden="true"></div>
  <button id="nav-home" onclick="show('home')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.8 10.5 8.2-7 8.2 7v9.2H4z"/><path d="M9 19.5v-6h6v6"/></svg></b>Home</button>
  <button id="nav-list" onclick="show('list')"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4.5 5h.01M4.5 12h.01M4.5 19h.01" stroke-width="3"/></svg></b>List</button>
  <button class="fab" onclick="openAddMenu()" aria-label="Add">＋</button>
@@ -694,7 +724,8 @@ function goalUnit(g){return ({days:'days',workouts:'workouts',sessions:'sessions
 function goalDateLabel(value){if(!value)return 'Not set';let d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?'Not set':d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
 function goalDaysLeft(value){if(!value)return null;let a=new Date(today()+'T12:00:00'),b=new Date(value+'T12:00:00');return Math.ceil((b-a)/86400000)}
 function progressRing(pct,tone,icon,large=false){let r=large?25:27,c=2*Math.PI*r,off=c-(Math.max(0,Math.min(100,pct))/100)*c;return `<div class="mini-ring ${large?'large':''}" style="--ring-tone:${tone}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="mini-ring-track" cx="32" cy="32" r="${r}"></circle><circle class="mini-ring-value" cx="32" cy="32" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${off}"></circle></svg><span>${pct}%</span></div>`}
-function show(view){let previous=document.querySelector('.view.active')?.id;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(view).classList.add('active');document.body.classList.toggle('subview',view!=='home');document.body.classList.toggle('no-bottom-nav',['goalDetail','settings','appearance','backup'].includes(view));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let n=document.getElementById('nav-'+view);if(n)n.classList.add('active');document.querySelector('.fab').style.display=['goalDetail','settings','backup','appearance'].includes(view)?'none':'grid';if(view==='list')renderList();if(view==='home')renderHome();if(view==='stats')renderStats();if(view==='data')renderData();if(view==='domain')renderDomain();if(view==='settings'||view==='appearance'||view==='backup')renderAppearance();if(view==='backup')renderBackupInfo();if(previous!==view){requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));}}
+function updateNavIndicator(){const nav=document.querySelector('.bottom'),indicator=nav?.querySelector('.nav-indicator'),active=nav?.querySelector('button.active:not(.fab)');if(!nav||!indicator||!active||getComputedStyle(active).display==='none'){if(indicator)indicator.style.opacity='0';return}const nr=nav.getBoundingClientRect(),ar=active.getBoundingClientRect();indicator.style.left=(ar.left-nr.left)+'px';indicator.style.width=ar.width+'px';indicator.style.opacity='1'}
+function show(view){let previous=document.querySelector('.view.active')?.id;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(view).classList.add('active');document.body.classList.toggle('subview',view!=='home');document.body.classList.toggle('no-bottom-nav',['goalDetail','settings','appearance','backup'].includes(view));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let n=document.getElementById('nav-'+view);if(n)n.classList.add('active');requestAnimationFrame(updateNavIndicator);document.querySelector('.fab').style.display=['goalDetail','settings','backup','appearance'].includes(view)?'none':'grid';if(view==='list')renderList();if(view==='home')renderHome();if(view==='stats')renderStats();if(view==='data')renderData();if(view==='domain')renderDomain();if(view==='settings'||view==='appearance'||view==='backup')renderAppearance();if(view==='backup')renderBackupInfo();if(previous!==view){requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));}}
 function openModal(content){document.getElementById('sheet').innerHTML=content;document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
@@ -994,5 +1025,7 @@ function importData(e){let f=e.target.files?.[0];if(!f)return;let r=new FileRead
 document.getElementById('headerDate').textContent=prettyDate();
 renderAppearance();render();renderList();show('home');
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+
+requestAnimationFrame(updateNavIndicator);window.addEventListener('orientationchange',()=>setTimeout(updateNavIndicator,180));
 </script>
 </body></html>
