@@ -600,6 +600,50 @@ body{background:radial-gradient(ellipse 90% 34% at 50% -10%,rgba(116,132,154,.12
 @media(max-height:760px){#home{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}#home .tile{min-height:clamp(168px,20vh,190px)!important}}
 @media(prefers-reduced-motion:reduce){.bottom .nav-indicator{transition:none!important}.bottom button:not(.fab){transition:none!important}}
 
+
+
+/* V3.3.5 — Home is a single-screen dashboard; dock stays outside the scroll flow. */
+@supports (height: 100dvh){
+  body:has(#home.active){height:100dvh;min-height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+  body:has(#home.active) .app{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-top:calc(env(safe-area-inset-top) + 5px)!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+  body:has(#home.active) header{flex:0 0 auto;padding:4px 2px 10px!important}
+  body:has(#home.active) #home.view.active{display:flex!important;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden!important;padding:0!important;gap:0}
+  body:has(#home.active) #home .homehead{flex:0 0 auto;margin:0 0 9px!important}
+  body:has(#home.active) #home .home-greeting h1{font-size:clamp(23px,3.4vh,27px)!important;margin:2px 0!important}
+  body:has(#home.active) #home .homehead .eyebrow{font-size:9px!important}
+  body:has(#home.active) #home .streak-pill{font-size:10px!important;padding:6px 9px!important}
+  body:has(#home.active) #home .today-progress{flex:0 0 auto;margin:0 0 10px!important;padding:12px 14px!important;border-radius:19px!important}
+  body:has(#home.active) #home .today-progress-inner{grid-template-columns:minmax(0,1fr) 64px!important;gap:8px!important}
+  body:has(#home.active) #home .abstract-mark{width:60px!important;height:60px!important;border-radius:18px!important;font-size:24px!important}
+  body:has(#home.active) #home .today-title{font-size:17px!important;margin:2px 0!important}
+  body:has(#home.active) #home .today-count{font-size:11px!important}
+  body:has(#home.active) #home .today-progress .progress{margin-top:8px!important;height:6px!important}
+  body:has(#home.active) #home .tiles{flex:1 1 0;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;gap:9px!important;margin:0!important}
+  body:has(#home.active) #home .tile{min-height:0!important;height:100%;padding:8px 7px!important;gap:4px!important;border-radius:21px!important;justify-content:center!important}
+  body:has(#home.active) #home .ring-wrap,body:has(#home.active) #home .ring-svg{width:clamp(66px,9.2vh,82px)!important;height:clamp(66px,9.2vh,82px)!important}
+  body:has(#home.active) #home .ring-inner{font-size:clamp(20px,3vh,25px)!important}
+  body:has(#home.active) #home .tile .pct{font-size:clamp(18px,2.7vh,22px)!important}
+  body:has(#home.active) #home .tile h3{font-size:clamp(11px,1.7vh,13px)!important;margin-top:2px!important}
+  body:has(#home.active) #home .tile-meta{font-size:9px!important;margin-top:1px!important}
+  body:has(#home.active) #home .tile-meta strong{font-size:10px!important}
+  body:has(#home.active) .bottom{position:fixed!important;z-index:50!important;bottom:calc(7px + env(safe-area-inset-bottom))!important}
+}
+/* Compact-height fallback for Safari versions without :has()/dvh support. */
+@media(max-height:820px){
+  body:has(#home.active) .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+  body:has(#home.active) #home .homehead{margin-bottom:7px!important}
+  body:has(#home.active) #home .today-progress{padding:10px 13px!important;margin-bottom:8px!important}
+  body:has(#home.active) #home .tiles{gap:8px!important}
+}
+@media(max-height:740px){
+  body:has(#home.active) .app{padding-top:calc(env(safe-area-inset-top) + 2px)!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  body:has(#home.active) header{padding-bottom:6px!important}
+  body:has(#home.active) #home .homehead{margin-bottom:5px!important}
+  body:has(#home.active) #home .today-progress{padding:8px 11px!important;margin-bottom:6px!important}
+  body:has(#home.active) #home .ring-wrap,body:has(#home.active) #home .ring-svg{width:64px!important;height:64px!important}
+  body:has(#home.active) #home .tile-meta{font-size:8.5px!important}
+}
+
 </style>
 </head>
 <body>
